@@ -1,0 +1,45 @@
+# Magic – Zauberer-Figuren
+
+![Vorschau](Bilder/vorschau.png)
+
+| Figur | Typ |
+|---|---|
+| Aldemar | Sternen-Magier |
+| Ignara | Feuer-Zauberin |
+| Moosbart | Wald-Zauberer |
+
+## Ordner
+
+- `Modelle/PC`: ca. 45.000 Dreiecke, Texturen 2048
+- `Modelle/Handy`: ca. 16.000 Dreiecke, Texturen 1024
+- `Blender`: Dateien zum Bearbeiten, mit Texturen und Bau-Skripten
+
+## Animationen
+
+| Name | Dauer | Schleife |
+|---|---|---|
+| `Idle` (Stehen) | 3 s | ja |
+| `Walk` (Laufen) | 1 s | ja |
+| `Cast` (Zaubern) | 1,5 s | nein |
+| `Hit` (Treffer) | 0,7 s | nein |
+| `Victory` (Sieg) | 1,6 s | ja |
+
+Zauber-Effekte an den Knochen `staff_tip` hängen (Stabspitze).
+Einheit: Meter. Die Figur steht auf Höhe 0 und schaut nach +Z.
+
+## Laden in Three.js
+
+```js
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const gltf = await new GLTFLoader().loadAsync('Modelle/Handy/Aldemar_Handy.glb');
+scene.add(gltf.scene);
+
+const mixer = new THREE.AnimationMixer(gltf.scene);
+mixer.clipAction(THREE.AnimationClip.findByName(gltf.animations, 'Idle')).play();
+// in der Spielschleife: mixer.update(delta);
+```
+
+## Bekannt
+
+Moosbarts Fuß sinkt beim Laufen etwa 4 cm in den Boden.
