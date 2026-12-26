@@ -8,10 +8,35 @@ Offene Welt im Browser, für PC und Handy. Erste Stadt: Rheine an der Ems, frei 
 
 - Spiel: Ordner `Spiel`. Lokal starten: `python3 -m http.server -d Spiel`, dann `http://localhost:8000` öffnen.
 - Figuren tauschen: `Spiel/js/figuren_liste.js`
+- Bewohner ändern (Texte, Orte, Namen): `Spiel/js/bewohner_liste.js`
 - Karte ändern: `Welt/skripte/karte.py`
 - Häuser und Orte ändern: `Welt/skripte/haeuser.py`, `orte.py`, `natur.py`
 - Neu bauen (Python mit bpy, numpy, scipy, pillow), im Ordner `Welt/skripte`:
   `python texturen.py ../../Spiel/daten`, `python alles.py ../../Spiel/daten`, `python karte.py ../../Spiel/daten`
+
+## Bewohner
+
+![Bewohner](Bilder/bewohner.jpg)
+
+Zwölf Leute wohnen in Rheine. Keiner davon ist ein Zauberer. Reden: Taste `E`, am Handy der Knopf „Reden“.
+
+| Name | Wer | Wo |
+|---|---|---|
+| Krix | Kobold, Händler | Marktplatz |
+| Hanne | Marktfrau | Marktplatz |
+| Faelan | Elf, Spielmann | Marktplatz |
+| Funkel | Fee | Marktplatz |
+| Wido | Nachtwächter | Stadtkirche |
+| Jupp | Fischer | an der Ems |
+| Grom | Brückentroll | Nepomukbrücke |
+| Nubbi | Koboldin, Tüftlerin | Emsmühle |
+| Borgrim | Zwerg, Schmied | Falkenhof |
+| Dagna | Zwergin, Salzsiederin | Saline |
+| Anselm | Mönch | Kloster Bentlage |
+| Liora | Elfe, Jägerin | Alter Zauberbaum |
+
+- Modelle: `Spiel/bewohner`, je ca. 14.000 Dreiecke und 1 MB. Bewegungen: `Idle`, `Walk`, `Reden`, `Gruss`, `Arbeit`
+- Aussehen ändern: `Blender/Bewohner/leute.py`, dann dort `python bau.py krix` und `python bild_portraet.py krix`
 
 # Figuren
 
