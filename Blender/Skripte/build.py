@@ -5,7 +5,7 @@ n=sys.argv[1]; TEX=int(sys.argv[2]) if len(sys.argv)>2 else 2048; PC=int(os.envi
 setup(); c=getattr(importlib.import_module(n),n)(); S=bpy.context.scene; name=c.name; J=c.J
 # ---- skin weights + join
 bones=['root','hips','spine','chest','neck','head','hat1','hat2','beard1','beard2','hair1','hair2']+[b+s for s in ('.L','.R') for b in ('shoulder','upper_arm','forearm','hand','thigh','shin','foot')]
-use=set(); ROCK={'Moosbart':.5,'Ignara':1}
+use=set(); ROCK={'Moosbart':.5,'Ignara':1,'Frostan':1}
 for w,o in G.parts:
     vs={}
     for v in o.data.vertices:

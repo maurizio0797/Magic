@@ -1,9 +1,10 @@
 # Magic – Zauberer-Figuren
 
-![Alle drei](Bilder/vorschau.png)
+![Alle vier](Bilder/vorschau.png)
 ![Aldemar](Bilder/aldemar.png)
 ![Ignara](Bilder/ignara.png)
 ![Moosbart](Bilder/moosbart.png)
+![Frostan](Bilder/frostan.png)
 ![Nahaufnahmen](Bilder/nahaufnahmen.png)
 
 | Figur | Typ | Stab-Hand |
@@ -11,6 +12,7 @@
 | Aldemar | Sternen-Magier | links |
 | Ignara | Feuer-Zauberin | rechts |
 | Moosbart | Wald-Zauberer | links |
+| Frostan | Eis-Magier | rechts |
 
 ## Ordner
 
@@ -30,7 +32,7 @@
 | `Victory` (Sieg) | 1,6 s | ja |
 
 Die Füße stehen in allen Animationen fest auf dem Boden.
-Damit sie beim Laufen nicht rutschen, die Figur so schnell bewegen: Aldemar 0,64 m/s, Ignara 0,82 m/s, Moosbart 0,40 m/s.
+Damit sie beim Laufen nicht rutschen, die Figur so schnell bewegen: Aldemar 0,64 m/s, Ignara 0,82 m/s, Moosbart 0,40 m/s, Frostan 0,82 m/s.
 
 Zauber-Effekte an den Knochen `staff_tip` hängen (Stabspitze).
 Einheit: Meter. Die Figur steht auf Höhe 0 und schaut nach +Z.
