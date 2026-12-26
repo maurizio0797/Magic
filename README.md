@@ -1,6 +1,10 @@
 # Magic – Zauberer-Figuren
 
+![Alle drei](Bilder/vorschau.png)
+![Aldemar](Bilder/aldemar.png)
+![Ignara](Bilder/ignara.png)
 ![Moosbart](Bilder/moosbart.png)
+![Nahaufnahmen](Bilder/nahaufnahmen.png)
 
 | Figur | Typ | Stab-Hand |
 |---|---|---|

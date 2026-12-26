@@ -135,6 +135,7 @@ emi=px('emi'); em=(emi.max(2,keepdims=True)>.05)
 up_=lambda q:np.repeat(np.repeat(q,2,0),2,1)
 col=px('col')*np.where(up_(em),.35,.74+.26*up_(ao))
 T={'BaseColor':col,'ORM':np.dstack([np.where(em[:,:,0],1,ao[:,:,0]),px('rough')[:,:,0],px('metal')[:,:,0]]),'Normal':px('nrm'),'Emissive':emi}
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from fuellen import alle; T=alle(T)      # keine schwarzen Raender
 def finalmat(res,suf):
     m=bpy.data.materials.new(f'M_{name}{suf}')
     try: m.use_nodes=True
