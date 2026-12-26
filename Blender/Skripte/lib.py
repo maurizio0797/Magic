@@ -1,4 +1,4 @@
-import bpy, math, random, numpy as np
+import bpy, bmesh, math, random, numpy as np
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 from scipy.interpolate import PchipInterpolator as P, CubicSpline
@@ -50,8 +50,9 @@ def setup():
         bp=N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value=bump; bp.inputs['Distance'].default_value=.004
         L.new(mth('ADD',fine,mth('MULTIPLY',n1.outputs[0],.8)),bp.inputs['Height']); L.new(bp.outputs[0],b.inputs['Normal'])
         G.mats[n]=mt
-    m('cloth',.85,0,.28,7,.35,70,'WEAVE',.7); m('leather',.55,0,.35,14,.25,150,'VORO',.9); m('stone',.85,0,.4,8,.9,25,edge=.8)
+    m('cloth',.88,0,.30,7,.16,70,'WEAVE',.7); m('leather',.55,0,.35,14,.25,150,'VORO',.9); m('stone',.85,0,.4,8,.9,25,edge=.8)
     m('wood',.75,0,.6,14,.9,40,edge=.9,stretch=(3,3,.5)); m('metal',.3,1,.25,20,.12,90,edge=.6,rv=.3); m('skin',.5,0,.1,14,.1,120,edge=.25)
+    m('face',.52,0,.08,14,.06,120,edge=.2); m('nail',.35,0,.05,14,0,120,edge=0); m('lid',.5,0,.05,14,.05,120,edge=0)
     m('hair',.5,0,.35,30,.55,70,edge=.5,stretch=(3,3,.35)); m('gloss',.12,0,.05,5,0,10,edge=0); m('eye',.4,0,0,5,0,10,edge=0,rv=0); m('crystal',.12,0,.2,8,0,20,edge=.6); m('moss',.95,0,.5,20,.9,60,edge=.6)
 def glow(c,s=4):
     n='glow_%s_%s'%(c,s)
@@ -92,7 +93,9 @@ def grid(f,nu,nv,mat,col,closed=False,solid=0,uvs=(4,4),flip=False,smooth=True):
     for j in range(nv):
         for i in range(nu):
             a=j*cu+i; b=j*cu+(i+1)%cu; F.append((a,b,b+cu,a+cu))
-    return mesh(V,F,lambda i:CC[i],mat,UV,smooth,solid,flip)
+    o=mesh(V,F,lambda i:CC[i],mat,UV,smooth,solid,flip)
+    bm=bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=1e-6); bm.to_mesh(o.data); bm.free()   # weld poles, else decimate tears holes there
+    return o
 def spline(pts):
     pts=np.array(pts,float)
     if len(pts)==2: return lambda t: pts[0]*(1-t)+pts[1]*t

@@ -1,6 +1,7 @@
 # Magic – Zauberer-Figuren
 
 ![Vorschau](Bilder/vorschau.png)
+![Gesichter](Bilder/gesichter.png)
 
 | Figur | Typ |
 |---|---|
@@ -18,7 +19,7 @@
 
 | Name | Dauer | Schleife |
 |---|---|---|
-| `Idle` (Stehen) | 3 s | ja |
+| `Idle` (Stehen, Atmen, Blinzeln, Umschauen) | 6 s | ja |
 | `Walk` (Laufen) | 1 s | ja |
 | `Cast` (Zaubern) | 1,5 s | nein |
 | `Hit` (Treffer) | 0,7 s | nein |
@@ -40,6 +41,10 @@ mixer.clipAction(THREE.AnimationClip.findByName(gltf.animations, 'Idle')).play()
 // in der Spielschleife: mixer.update(delta);
 ```
 
-## Bekannt
+## Neu bauen
 
-Moosbarts Fuß sinkt beim Laufen etwa 4 cm in den Boden.
+Im Ordner `Blender/Skripte` (braucht `bpy`, `scipy`, `pillow`; vorher den Ordner `out` anlegen):
+
+- `python build.py aldemar` baut eine Figur (auch `ignara`, `moosbart`)
+- `paint.py` enthält Haut, Schmutz, Nähte und Flicken
+- `python vorschau.py out/Aldemar_PC.glb bild.png` macht ein Bild
