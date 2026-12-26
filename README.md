@@ -1,4 +1,19 @@
-# Magic – Zauberer-Figuren
+# Magic
+
+## Die Welt: Rheine
+
+![Rheine](Bilder/welt-rheine.jpg)
+
+Offene Welt im Browser, für PC und Handy. Erste Stadt: Rheine an der Ems, frei nachgebaut.
+
+- Spiel: Ordner `Spiel`. Lokal starten: `python3 -m http.server -d Spiel`, dann `http://localhost:8000` öffnen.
+- Figuren tauschen: `Spiel/js/figuren_liste.js`
+- Karte ändern: `Welt/skripte/karte.py`
+- Häuser und Orte ändern: `Welt/skripte/haeuser.py`, `orte.py`, `natur.py`
+- Neu bauen (Python mit bpy, numpy, scipy, pillow), im Ordner `Welt/skripte`:
+  `python texturen.py ../../Spiel/daten`, `python alles.py ../../Spiel/daten`, `python karte.py ../../Spiel/daten`
+
+# Figuren
 
 ![Vorschau](Bilder/vorschau.png)
 ![Gesichter](Bilder/gesichter.png)
