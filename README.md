@@ -13,7 +13,13 @@ Eine offene Welt im Stil alter Handheld-Spiele, mit Blick von oben. Am Anfang w�
 
 | Was ändern? | Datei |
 |---|---|
-| Karten, Häuser, Räume, Plätze der Leute | `Spiel/js/karte.js` |
+| Karte, Räume, Plätze der Leute | `Spiel/js/karte.js` |
+| Häuser, Kirchen, Dinge, Möbel | `Spiel/js/bauten.js` |
+| Bäume, Büsche, Gras, Blumen | `Spiel/js/pflanzen.js` |
+| Wiese, Wege, Pflaster, Wasser, Klippen | `Spiel/js/boden.js` |
+| Comic-Look: Licht, Muster, Tuschelinien | `Spiel/js/stoffe.js` |
+| Kamera und alter Bildschirm | `Spiel/js/bild.js` |
+| Rauch, Schmetterlinge, Vögel, Enten | `Spiel/js/leben.js` |
 | Texte | `Spiel/js/texte.js` |
 | Musik und Geräusche | `Spiel/js/klang.js` |
 | Figuren tauschen, Namen, Farben, Stimmen | `Spiel/js/figuren_liste.js` |
@@ -21,8 +27,7 @@ Eine offene Welt im Stil alter Handheld-Spiele, mit Blick von oben. Am Anfang w�
 | Ablauf, Figurenwahl, Menü | `Spiel/js/spiel.js` |
 | Aussehen der Menüs | `Spiel/spiel.css` |
 
-Kirchen, Tor, Buden und Zauberbaum baut `Welt/skripte` (Python mit bpy, numpy, pillow):
-`python texturen.py ../../Spiel/daten`, `python alles.py ../../Spiel/daten`
+Die ganze Welt entsteht beim Laden aus Code. Es gibt keine Bilddateien für die Karte. Wege, Fluss und Hügel sind geschwungene Linien in `karte.js`.
 
 Schriften Fredoka und Pixelify Sans: freie Lizenz (SIL OFL)
 
