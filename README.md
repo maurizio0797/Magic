@@ -1,14 +1,15 @@
 # Magic
 
-## Das Spiel: Abenteuer in Rheine
+## Das Spiel: Die Welt von Rheine
 
-![Abenteuer in Rheine](Bilder/abenteuer.jpg)
+![Die Welt von Rheine](Bilder/welt.jpg)
 
-Ein Abenteuer im Stil alter Handheld-Spiele: Blick von oben, Schritt für Schritt, mit den vier Zauberern. Weckt 10 Leuchtsteine und öffnet das Weltentor. Ohne Monster, ohne Kämpfe.
+Eine offene Welt im Stil alter Handheld-Spiele, mit Blick von oben. Am Anfang wählst du einen der vier Zauberer. Dann läufst du frei durch Rheine, redest mit den Leuten und zauberst. Zurzeit ohne Geschichte und ohne Aufgaben.
 
 - Starten: `python3 -m http.server -d Spiel`, dann `http://localhost:8000` öffnen
 - PC: Pfeile laufen, `Shift` rennen, `E` reden und zaubern, `M` Menü, `R` alter Bildschirm
-- Handy: Steuerkreuz, A und B
+- Handy: Steuerkreuz in jede Richtung, A und B
+- An Stufen läuft man einfach dagegen, dann springt die Figur
 
 | Was ändern? | Datei |
 |---|---|
@@ -16,8 +17,8 @@ Ein Abenteuer im Stil alter Handheld-Spiele: Blick von oben, Schritt für Schrit
 | Texte | `Spiel/js/texte.js` |
 | Musik und Geräusche | `Spiel/js/klang.js` |
 | Figuren tauschen, Namen, Farben, Stimmen | `Spiel/js/figuren_liste.js` |
-| Spielregeln | `Spiel/js/regeln.js` |
-| Ablauf und Geschichte | `Spiel/js/spiel.js` |
+| Laufen, Anstoßen, Springen | `Spiel/js/gang.js` |
+| Ablauf, Figurenwahl, Menü | `Spiel/js/spiel.js` |
 | Aussehen der Menüs | `Spiel/spiel.css` |
 
 Kirchen, Tor, Buden und Zauberbaum baut `Welt/skripte` (Python mit bpy, numpy, pillow):

@@ -1,11 +1,10 @@
-// Figuren, die von Feld zu Feld gehen: die vier Zauberer und die Bewohner.
+// Figuren: die vier Zauberer und die Bewohner.
 import * as THREE from 'three';
 import * as S from './stoffe.js';
 import { glbLader } from './stoffe.js';
 import { FIGUREN, BEWOHNER } from './figuren_liste.js';
 import { umriss, FEIN } from './toon.js';
 const V = new THREE.Vector3(), PI2 = Math.PI * 2, wi = d => { d %= PI2; return d > Math.PI ? d - PI2 : d < -Math.PI ? d + PI2 : d; };
-export const DREH = { runter: 0, rechts: Math.PI / 2, hoch: Math.PI, links: -Math.PI / 2 };
 export class Figur {
   constructor(d, g, sz, umg, { hoch, kopf, hell }) {
     Object.assign(this, d); this.f1 = new THREE.Color(d.farbe); this.f2 = new THREE.Color(d.farbe2 || d.farbe); this.o = new THREE.Group(); this.innen = new THREE.Group(); this.innen.add(g.scene); this.o.add(this.innen); sz.add(this.o); this.p = this.o.position; const haut = [], fertig = new Set(); this.fl = [];
@@ -17,11 +16,11 @@ export class Figur {
   retro(v) { for (const m of this.haut) m.color.setScalar(this.hell * (v ? 2.6 : 1)); }
   spiele(n, tempo = 1) { const a = this.clip[n]; if (!a) return; this.akt?.fadeOut(.15); a.reset().setLoop(THREE.LoopOnce).setEffectiveTimeScale(tempo).setEffectiveWeight(1).fadeIn(.15).play(); this.akt = a; this.rest = a.getClip().duration / tempo; }
   stab(z = new THREE.Vector3()) { this.o.updateMatrixWorld(true); return this.spitze ? this.spitze.getWorldPosition(z) : z.copy(this.p).setY(this.p.y + 1.1); }
-  bewege(dt, { tempo = 0, redet = false, huepf = 0, kalt = false } = {}) {
+  bewege(dt, { tempo = 0, redet = false } = {}) {
     this.t += dt; if (this.rest > 0) { this.rest -= dt; if (this.rest < .25 && this.akt) { this.akt.fadeOut(.25); this.akt = null; } }
     this.ry += wi(this.soll - this.ry) * (1 - Math.exp(-dt * 18)); this.o.rotation.y = this.ry; const g = tempo > .1 ? 1 : 0, w = this.akt ? .15 : 1; this.geh += (g - this.geh) * (1 - Math.exp(-dt * 14)); this.red += ((redet ? 1 : 0) - this.red) * (1 - Math.exp(-dt * 6)); const { Idle, Walk, Reden } = this.clip;
     Walk.setEffectiveWeight(this.geh * w); Walk.setEffectiveTimeScale(Math.min(3.1, 1.3 + tempo * .38)); Reden?.setEffectiveWeight(this.red * (1 - this.geh)); Idle.setEffectiveWeight(Math.max((1 - this.geh) * w * (Reden ? 1 - this.red : 1), .001)); this.mix.update(dt); if (this.kopf) this.kopf.scale.setScalar(this.kopfMal);
-    const b = Math.abs(Math.sin(this.t * (6 + tempo * 1.3))) * .07 * this.geh, r = redet && !Reden ? Math.abs(Math.sin(this.t * 9)) * .035 : 0; this.innen.position.y = b + r + huepf + (this.flug ? .55 + Math.sin(this.t * 2) * .08 : 0); this.innen.rotation.z = Math.sin(this.t * (6 + tempo * 1.3)) * .05 * this.geh; this.innen.rotation.x = Math.min(tempo, 8) * .012 * this.geh;
+    const b = Math.abs(Math.sin(this.t * (6 + tempo * 1.3))) * .07 * this.geh, r = redet && !Reden ? Math.abs(Math.sin(this.t * 9)) * .035 : 0; this.innen.position.y = b + r + (this.flug ? .55 + Math.sin(this.t * 2) * .08 : 0); this.innen.rotation.z = Math.sin(this.t * (6 + tempo * 1.3)) * .05 * this.geh; this.innen.rotation.x = Math.min(tempo, 8) * .012 * this.geh;
     for (const q of this.fl) q.o.quaternion.copy(q.q).premultiply(Q2.setFromAxisAngle(OBEN, q.s * (.12 + Math.sin(this.t * 34) * .55)));
     if (this.leute && !this.geh && !redet && (this.wart -= dt) < 0) { this.wart = 5 + Math.random() * 8; if (!this.akt) this.spiele('Arbeit'); }
   }

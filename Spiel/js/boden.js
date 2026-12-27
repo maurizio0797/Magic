@@ -4,20 +4,20 @@ import * as S from './stoffe.js';
 export const STUFE = 1.05;
 export const loch = { uLoch: { value: new THREE.Vector4(0, 0, 1, 0) }, uHeld: { value: new THREE.Vector3() } };   // Durchblick zum Spieler
 export const LOCH = 'uniform vec4 uLoch; uniform vec3 uHeld;';
-export const LOCHT = p => `if(uLoch.w>0.&&${p}.z>uHeld.z+.62&&${p}.y>uHeld.y+.35){ float q_=distance(gl_FragCoord.xy,uLoch.xy)/uLoch.z; vec2 b_=mod(floor(gl_FragCoord.xy),4.); float d_=mod(b_.x*5.+b_.y*7.+floor(b_.x/2.)*3.,16.)/16.; if(q_<.55+d_*.45) discard; }`;
+export const LOCHT = p => `if(uLoch.w>0.&&${p}.y>uHeld.y+.35&&${p}.z>uHeld.z+(${p}.y>uHeld.y+.95?.1:.62)){ float q_=distance(gl_FragCoord.xy,uLoch.xy)/uLoch.z; vec2 b_=mod(floor(gl_FragCoord.xy),4.); float d_=mod(b_.x*5.+b_.y*7.+floor(b_.x/2.)*3.,16.)/16.; if(q_<.55+d_*.45) discard; }`;
 const st = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 
 export function hoehen(K) {          // liefert h(x, z) und fuss(x, z)
-  const e = (x, y) => { x = Math.max(0, Math.min(K.b - 1, x)); y = Math.max(0, Math.min(K.h - 1, y)); const g = K.g[y * K.b + x]; return g === '~' ? -.95 : g === 'o' ? -.62 : g === 'b' ? -.95 : K.e[y * K.b + x] * STUFE; };
+  const e = (x, y) => { x = Math.max(0, Math.min(K.b - 1, x)); y = Math.max(0, Math.min(K.h - 1, y)); const g = K.g[y * K.b + x]; return g === '~' ? -.95 : g === 'o' || g === 'B' ? -.62 : g === 'b' ? -.95 : K.e[y * K.b + x] * STUFE; };
   const h = (x, z) => { const u = x - .5, v = z - .5, i = Math.floor(u), j = Math.floor(v), a = st(.34, .66, u - i), b = st(.34, .66, v - j); return (e(i, j) * (1 - a) + e(i + 1, j) * a) * (1 - b) + (e(i, j + 1) * (1 - a) + e(i + 1, j + 1) * a) * b; };
-  const fuss = (x, z, eis) => { const i = Math.floor(x), j = Math.floor(z), g = K.boden(i, j); if (g === 'b') return .06 + .55 * Math.sin(Math.PI * Math.min(1, Math.max(0, (x - 57) / 8))); if (g === 's') return (K.ebene(i, j) + Math.min(1, Math.max(0, j + 1 - z))) * STUFE; if (g === 'o' || g === '~') return -.08; return K.ebene(i, j) * STUFE; };
+  const fuss = (x, z) => { const i = Math.floor(x), j = Math.floor(z), g = K.boden(i, j); if (g === 'b') { const [q] = K.bruecken.find(([a, c]) => i >= a && i < a + 8 && j >= c && j < c + 2); return .06 + .55 * Math.sin(Math.PI * Math.min(1, Math.max(0, (x - q) / 8))); } if (g === 'B') return .05; if (g === 's') return (K.ebene(i, j) + Math.min(1, Math.max(0, j + 1 - z))) * STUFE; if (g === 'o' || g === '~') return -.08; return K.ebene(i, j) * STUFE; };
   return { h, fuss };
 }
 const texMap = (K, f) => { const d = new Uint8Array(K.b * K.h * 4); for (let i = 0; i < K.b * K.h; i++) d.set(f(K.g[i], i), i * 4); const t = new THREE.DataTexture(d, K.b, K.h); t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t; };
 
 export function baueBoden(K) {
   const gruppe = new THREE.Group(), { h } = hoehen(K), v = b => b ? 255 : 0;
-  const t1 = texMap(K, g => [v(g === 'p'), v(g === 'P'), v('~ob'.includes(g)), v(g === 'S')]), t2 = texMap(K, (g, i) => [v(g === '#'), v(g === 'f' || g === 's'), v(g === '"'), K.e[i] * 60]);
+  const t1 = texMap(K, g => [v(g === 'p'), v(g === 'P'), v('~obB'.includes(g)), v(g === 'S')]), t2 = texMap(K, (g, i) => [g === 'w' ? 112 : v(g === '#'), v(g === 'f' || g === 's'), v(g === '"'), K.e[i] * 60]);
   const m = new THREE.MeshStandardMaterial({ roughness: 1 }); m.customProgramCacheKey = () => 'feld';
   S.mitHimmel(m, s => {
     S.stoffUniformen(s); Object.assign(s.uniforms, { uK1: { value: t1 }, uK2: { value: t2 }, uG: { value: new THREE.Vector2(K.b, K.h) } });
@@ -43,7 +43,7 @@ export function baueBoden(K) {
   for (const [cx, cy] of tiles) {
     const P = [], I = []; const pt = (x, z) => { P.push(x, h(x, z), z); return P.length / 3 - 1; };
     for (let y = cy; y < Math.min(cy + N, K.h); y++) for (let x = cx; x < Math.min(cx + N, K.b); x++) {
-      const k = (a, b) => { const g = K.boden(a, b); return g === '~' || g === 'b' ? -9 : g === 'o' ? -8 : K.ebene(a, b); }; let flach = true; const e = k(x, y); for (let b = -1; b <= 1 && flach; b++) for (let a = -1; a <= 1; a++) if (k(x + a, y + b) !== e) { flach = false; break; }
+      const k = (a, b) => { const g = K.boden(a, b); return g === '~' || g === 'b' ? -9 : g === 'o' || g === 'B' ? -8 : K.ebene(a, b); }; let flach = true; const e = k(x, y); for (let b = -1; b <= 1 && flach; b++) for (let a = -1; a <= 1; a++) if (k(x + a, y + b) !== e) { flach = false; break; }
       const n = flach ? 1 : 6, z = P.length / 3; for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) pt(x + i / n, y + j / n);
       for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const a = z + j * (n + 1) + i, b = a + 1, c = a + n + 1, d = c + 1; I.push(a, c, b, b, c, d); }
     }
@@ -57,6 +57,6 @@ export function baueBoden(K) {
       float w=.5+.5*sin(uZeit*1.6+rauschen(p*1.4)*6.); float rand=smoothstep(.53+.06*w,.49+.06*w,a); c=mix(c,vec3(.62,.92,1.),smoothstep(.86,.6,a)*.45); c=mix(c,vec3(1.),rand); gl_FragColor=vec4(c,mix(.86,.95,rand));
       #include <colorspace_fragment>
       }`.replace('#include <colorspace_fragment>', '') });
-  if (K.g.some(g => g === '~' || g === 'o')) { const P = [], I = []; for (let y = 0; y < K.h; y++) for (let x = 0; x < K.b; x++) { let nah = false; for (let b = -1; b <= 1 && !nah; b++) for (let a = -1; a <= 1; a++) if ('~ob'.includes(K.boden(x + a, y + b))) { nah = true; break; } if (!nah || K.ebene(x, y) > 0) continue; const z = P.length / 3; P.push(x, -.2, y, x + 1, -.2, y, x, -.2, y + 1, x + 1, -.2, y + 1); I.push(z, z + 2, z + 1, z + 1, z + 2, z + 3); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); const o = new THREE.Mesh(g, wm); o.renderOrder = 1; gruppe.add(o); }
+  if (K.g.some(g => g === '~' || g === 'o')) { const P = [], I = []; for (let y = 0; y < K.h; y++) for (let x = 0; x < K.b; x++) { let nah = false; for (let b = -1; b <= 1 && !nah; b++) for (let a = -1; a <= 1; a++) if ('~obB'.includes(K.boden(x + a, y + b))) { nah = true; break; } if (!nah || K.ebene(x, y) > 0) continue; const z = P.length / 3; P.push(x, -.2, y, x + 1, -.2, y, x, -.2, y + 1, x + 1, -.2, y + 1); I.push(z, z + 2, z + 1, z + 1, z + 2, z + 3); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); const o = new THREE.Mesh(g, wm); o.renderOrder = 1; gruppe.add(o); }
   return gruppe;
 }
