@@ -50,6 +50,9 @@ export function schiebe(p, r) {  // drueckt eine Figur aus Mauern heraus
 export function fest(x, y, z, r = .2) { if (y < hoehe(x, z) + r * .6) return true; for (const o of nahe(x, z)) if (y < o[5] + r && !o.klein && innen(o, x, z, r)) return true; return false; }
 
 // ---- Boden
+const COMICBODEN = `{ float m1=smoothstep(.47,.53,rauschen(q*.16)*.7+rauschen(q*.55)*.3); vec3 g_=mix(vec3(.150,.430,.055),vec3(.235,.560,.080),m1); g_=mix(g_,vec3(.44,.66,.10),smoothstep(.45,.85,b2.b)*.45); g_*=.94+.12*smoothstep(.35,.65,gf); g_=mix(g_,vec3(.075,.300,.085),wald*.62);
+        vec3 s_=mix(vec3(.78,.55,.28),vec3(.88,.67,.38),smoothstep(.4,.6,gf)); float fu=smoothstep(.10,.30,lp); vec3 p_=mix(vec3(.50,.40,.34),mix(vec3(.80,.70,.56),vec3(.90,.80,.64),smoothstep(.45,.55,rauschen(q*.35))),fu); vec3 f_=mix(vec3(.52,.47,.46),vec3(.66,.60,.56),smoothstep(.4,.6,gf));
+        float kw_=smoothstep(.42,.52,b1.g+(gf-.5)*.12),kp_=smoothstep(.44,.54,b1.r+(gf-.5)*.10); vec3 z=mix(g_,s_,kw_); z=mix(z,f_,kf); z=mix(z,p_,kp_); diffuseColor.rgb=z*(.62+.38*b2.r); }`;
 export function baueBoden(szene, pc) {
   const m = new THREE.MeshStandardMaterial({ roughness: 1 }); m.customProgramCacheKey = () => 'boden';
   S.mitHimmel(m, s => {
@@ -65,10 +68,10 @@ export function baueBoden(szene, pc) {
         float steil=1.-smoothstep(.72,.90,normalize(cross(dFdx(vP),dFdy(vP))).y); float kf=smoothstep(.35,.65,steil+(gf-.5)*.3)*(1.-kp);
         vec3 gras=tg.rgb*mix(vec3(.62,.86,.60),vec3(1.05,1.02,.62),smoothstep(.3,.8,b2.b+(gn-.5)*.6)); gras=mix(gras,tw.rgb*vec3(.50,.52,.42)+tg.rgb*.25,wald*smoothstep(.25,.7,gf*.5+gn*.6));
         vec3 c=mix(gras,tw.rgb*vec3(.95,.88,.80),kw); c=mix(c,tf.rgb*vec3(.85,.83,.90),kf); vec3 pf_=tp.rgb*mix(vec3(.82,.80,.86),vec3(1.08,1.0,.92),gn); pf_=mix(pf_,tg.rgb*.8,smoothstep(.62,.86,gf)*.45*(1.-smoothstep(.6,1.,b1.r)+.25)*smoothstep(.30,.12,lp)); c=mix(c,pf_,kp);
-        diffuseColor.rgb=c*(.30+.70*b2.r);`)
+        diffuseColor.rgb=c*(.30+.70*b2.r);${S.TAG ? COMICBODEN : ''}`)
       .replace('#include <roughnessmap_fragment>', `vec4 rg=texture(uR,vec3(ug,10.)),rw=texture(uR,vec3(uw,11.)),rp=texture(uR,vec3(up,6.)),rf=texture(uR,vec3(uf,12.)); vec3 rr=mix(mix(mix(rg.rgb,rw.rgb,kw),rf.rgb,kf),rp.rgb,kp);
-        float pfu=kp*smoothstep(.56,.74,rauschen(q*.23+7.))*smoothstep(.34,.18,lp); float roughnessFactor=mix(clamp(rr.b,.34,1.),.30,pfu); diffuseColor.rgb*=1.-.45*pfu;`)
-      .replace('#include <normal_fragment_maps>', 'normal=relief(normal,-vViewPosition,q,rr.xy,.9*(1.-pfu)*exp(-length(vViewPosition)*.012));')
+        float pfu=kp*smoothstep(.56,.74,rauschen(q*.23+7.))*smoothstep(.34,.18,lp)${S.TAG ? '*0.' : ''}; float roughnessFactor=mix(clamp(rr.b,.34,1.),.30,pfu); diffuseColor.rgb*=1.-.45*pfu;`)
+      .replace('#include <normal_fragment_maps>', 'normal=relief(normal,-vViewPosition,q,rr.xy,' + (S.TAG ? '.22' : '.9') + '*(1.-pfu)*exp(-length(vViewPosition)*.012));')
       .replace('#include <emissivemap_fragment>', `totalEmissiveRadiance+=diffuseColor.rgb*lampen(vP,normal,uLicht); vec3 spg=reflect(normalize(vWeg),vec3(0.,1.,0.)); totalEmissiveRadiance+=pfu*(himmelsfarbe(spg)*.35+lampen(vP+vec3(spg.x,0.,spg.z)*2.5,normal,uLicht)*.10);`);
   });
   const C = 8, G = W / C, teile = [];
@@ -116,13 +119,13 @@ export function baueEms(szene) {
         float e=.14; float w0=wl(vU),wx=wl(vU+vec2(e,0.)),wy=wl(vU+vec2(0.,e)); vec3 n=normalize(vec3((w0-wx)*(.5+vFa),e*3.4/(.18+.82*fern),(w0-wy)*(.5+vFa)));
         float tiefe=vP.y-texture2D(uHoehe,(vP.xz/${W.toFixed(1)}+.5)*${((N - 1) / N).toFixed(6)}+${(.5 / N).toFixed(6)}).r; if(tiefe<-.05) discard;
         vec3 r=reflect(d,n); r.y=abs(r.y); float fr=.04+.96*pow(1.-max(dot(-d,n),0.),5.);
-        vec3 grund=mix(vec3(.055,.120,.120),vec3(.012,.045,.085),smoothstep(.2,2.4,tiefe));
+        vec3 grund=${S.TAG ? 'mix(vec3(.16,.66,.72),vec3(.030,.330,.640),smoothstep(.1,2.2,tiefe))' : 'mix(vec3(.055,.120,.120),vec3(.012,.045,.085),smoothstep(.2,2.4,tiefe))'};
         vec3 sp=himmelsfarbe(r); vec2 rr=normalize(r.xz+1e-4); vec3 la=vec3(0.); for(int i=1;i<6;i++){ float k=float(i)*float(i)*1.5; la+=lm(vP.xz+rr*k+n.xz*k*1.6)/(1.+float(i)*.35); }
-        vec3 c=mix(grund,sp,clamp(fr*1.1+.10,0.,1.))+la*(.05+.35*fr);
+        vec3 c=mix(grund,sp,clamp(fr*1.1+.10,0.,1.)${S.TAG ? '*.55' : ''})+la*(.05+.35*fr)${S.TAG ? '*0.+vec3(.55,.85,.9)*smoothstep(.60,.66,rauschen(vU*vec2(.8,.42)+vec2(w0*1.4,-uZeit*.45)))*smoothstep(.45,.62,rauschen(vU*vec2(.25,.12)+9.))*.42' : ''};
         float ad=abs(rauschen(vU*vec2(.16,.045)+vec2(w0*.5,-uZeit*.10))-.5); float ader=smoothstep(.045,.0,ad)*smoothstep(.35,.75,rauschen(vU*vec2(.05,.03)+vec2(3.,-uZeit*.05)));
-        c+=vec3(.10,.62,.72)*ader*(.35+.9*uWach)*smoothstep(.3,1.3,tiefe); float gl=pow(max(dot(r,uSonne),0.),180.); c+=vec3(1.,.62,.36)*gl*2.2;
+        c+=vec3(.10,.62,.72)*ader*${S.TAG ? '.0' : '(.35+.9*uWach)'}*smoothstep(.3,1.3,tiefe); float gl=pow(max(dot(r,uSonne),0.),180.); c+=vec3(1.,.62,.36)*gl*2.2;
         float s=smoothstep(.55,.0,tiefe+(w0-.5)*.7)*.35; float gi=rauschen(vU*vec2(2.6,1.0)-vec2(0.,uZeit*3.2))*.65+rauschen(vU*vec2(6.,2.4)-vec2(0.,uZeit*5.))*.35; s=max(s,vFa*smoothstep(.62-.42*vFa,.85,gi)); 
-        c=mix(c,vec3(.55,.66,.82)+lm(vP.xz)*.3,clamp(s,0.,1.));
+        c=mix(c,${S.TAG ? 'vec3(.92,.98,1.)' : 'vec3(.55,.66,.82)+lm(vP.xz)*.3'},clamp(s${S.TAG ? '*1.6' : ''},0.,1.));
         gl_FragColor=vec4(nebeln(c,weg,cameraPosition.y),max(smoothstep(-.02,.75,tiefe)*.96,s));
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -148,14 +151,14 @@ export function baueGras(szene, anzahl, weite, schatten) {
         vec3 transformed=vec3(p_.x,gh(p_)-.03,p_.y); float br=(.016+.012*ort.w)*(1.+da*1.6)*mix(1.,(y_>.9?2.6:.55),bl); transformed.xz+=r_*position.x*br*(hh>.03?1.:0.);
         float wi=sin(uZeitV*1.5+p_.x*.22+p_.y*.17)*.5+sin(uZeitV*3.1+p_.x*.9+ort.w*6.)*.2; vec2 bi=vec2(-r_.y,r_.x)*(ort.w-.5)*.55+vec2(.8,.35)*(.18+wi*.22); vec2 we=p_-uSp.xz; float wd=length(we); bi+=we/max(wd,.05)*smoothstep(1.0,.15,wd)*1.4*step(abs(uSp.y-transformed.y),1.2);
         transformed.xz+=bi*hh*y_*y_; transformed.y+=hh*y_*(1.-.25*dot(bi,bi)); 
-        vG=mix(mix(vec3(.045,.105,.040),vec3(.20,.30,.075),y_*y_),mix(vec3(.06,.10,.035),vec3(.36,.34,.12),y_*y_),smoothstep(.35,.8,k2.b+(ort.w-.5)*.3)); vG=mix(vG,vG*vec3(.55,.80,.85),k1.b); vG*=.45+.55*k2.r;
+        vG=mix(mix(vec3(.045,.105,.040),vec3(.20,.30,.075),y_*y_),mix(vec3(.06,.10,.035),vec3(.36,.34,.12),y_*y_),smoothstep(.35,.8,k2.b+(ort.w-.5)*.3)); vG=mix(vG,vG*vec3(.55,.80,.85),k1.b); vG*=.45+.55*k2.r;${S.TAG ? ' { vec2 q=p_; vG=mix(vec3(.150,.430,.055),mix(vec3(.36,.70,.10),vec3(.62,.80,.16),smoothstep(.35,.85,k2.b+(ort.w-.5)*.3)),y_*y_); vG=mix(vG,vG*vec3(.45,.68,.80),k1.b*.8); vG*=.72+.28*k2.r; }' : ''}
         vL=bl*smoothstep(.8,1.,y_); vec3 bf=ort.z<.33?vec3(.95,.55,.85):ort.z<.66?vec3(.55,.75,1.):vec3(1.,.86,.45); vG=mix(vG,bf*.75,vL); vP=transformed;`)
       .replace('#include <project_vertex>', 'vec4 mvPosition=viewMatrix*vec4(transformed,1.); gl_Position=projectionMatrix*mvPosition;')
       .replace('#include <worldpos_vertex>', '#if defined(USE_SHADOWMAP)\nvec4 worldPosition=vec4(transformed,1.);\n#endif')
       .replace('#include <beginnormal_vertex>', 'vec3 objectNormal=vec3(0.,1.,0.);');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nuniform sampler2D uLicht; varying vec3 vG; varying vec3 vP; varying float vL;${S.RELIEF}`)
       .replace('#include <map_fragment>', 'diffuseColor.rgb=vG;').replace('#include <normal_fragment_begin>', 'vec3 normal=normalize(vNormal); vec3 nonPerturbedNormal=normal;')
-      .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=diffuseColor.rgb*(lampen(vP,normal,uLicht)+vL*.9+vec3(1.,.55,.3)*pow(max(dot(normalize(vWeg),uSonne),0.),4.)*.9);');
+      .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=diffuseColor.rgb*(lampen(vP,normal,uLicht)+vL*.9+vec3(1.,.55,.3)*pow(max(dot(normalize(vWeg),uSonne),0.),4.)*' + (S.TAG ? '.1' : '.9') + ');');
   });
   const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.receiveShadow = schatten; szene.add(o);
   return { mitte: mitte.value, anteil: a => { g.instanceCount = Math.floor(anzahl * a); } };

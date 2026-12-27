@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Magic – Wesen von Rheine</title>
+<meta name="claude:search" content="Magic – Wesen von Rheine ist ein Sammel- und Kampfspiel im Browser. Man spielt einen von vier Zauberern in einer hellen Comic-Welt. In der Stadt Rheine fängt man zwanzig eigene Zauberwesen im hohen Gras, trainiert sie, lässt sie sich verwandeln und besiegt zehn Meister in Runden-Kämpfen. Am Ende wartet der Sternendrache. Läuft am PC und am Handy.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<script>globalThis.MAGIC_TAG = true;</script>
+<script type="importmap">{"imports":{"three":"./bib/three.module.min.js","three/addons/":"./bib/addons/"}}</script>
+<link rel="stylesheet" href="wesen.css">
+</head>
+<body>
+<canvas id="bild" tabindex="0" aria-label="Spielwelt"></canvas>
+<div id="wahl" hidden></div><span id="zahl" hidden></span><span id="zaehler" hidden></span>
+<div class="hud" id="team" aria-label="Dein Team"></div>
+<div class="hud" id="ziel"><i></i><span><b></b><small></small></span></div>
+<div class="hud" id="oben"><canvas id="mini" width="260" height="260" role="button" aria-label="Karte öffnen"></canvas><div class="reihe"><button type="button" id="menue">Menü</button><button type="button" id="ton" aria-pressed="false" aria-label="Ton">Ton an</button></div></div>
+<div class="hud" id="tasten"><b>W A S D</b> laufen <b>Shift</b> schnell <b>Leertaste</b> springen<br><b>Maus ziehen</b> umsehen <b>Klick</b> zaubern <b>E</b> reden <b>T</b> Menü <b>M</b> Karte</div>
+<div class="hud" id="knoepfe"><button type="button" id="bz"><span></span></button><button type="button" id="br">Reden</button><button type="button" id="bs">Sprung</button><button type="button" id="bl" aria-pressed="false">Schnell</button></div>
+<div id="namen" aria-hidden="true"></div>
+<div id="rede" role="dialog" aria-label="Gespräch" hidden><img alt=""><h3></h3><small></small><p><span class="da"></span><span class="fehlt"></span></p><button type="button">Weiter</button><div id="antworten" hidden></div></div>
+<div id="kreis"><div id="punkt"></div></div>
+<div class="text" id="ort" role="status"><b></b><span></span></div>
+<div class="text" id="hinweis" role="status"><span></span></div>
+<div id="kampf" hidden>
+  <div class="schild" id="k1"><b></b><em></em><u></u><div class="kp"><i></i></div><small></small></div>
+  <div class="schild" id="k0"><b></b><em></em><u></u><div class="kp"><i></i></div><small></small><div class="xp"><i></i></div></div>
+  <div id="kzahlen" aria-hidden="true"></div>
+  <div id="kunten"><p id="ktext" role="status"></p><div id="kwahl"></div></div>
+</div>
+<div id="karte" hidden><div id="blatt"><canvas id="gross" width="1100" height="1100"></canvas><div id="orte"></div><button type="button" id="zu">Schließen</button><p>Tippe auf einen gelben Ort, um dorthin zu reisen. Grün: Stufe der wilden Wesen.</p></div></div>
+<div id="tafel" hidden></div>
+<div id="blende" hidden></div>
+<div id="start"><div id="logo"><h1>Magic</h1><h2>Wesen von Rheine</h2></div><div id="balken"><i></i></div>
+  <div class="reihe" id="los"><button type="button" class="haupt" id="weiter" hidden>Weiterspielen</button><button type="button" class="haupt" id="neu">Neues Spiel</button></div>
+  <div id="figurwahl" hidden><h3>Wer willst du sein?</h3><div id="figuren"></div></div>
+  <p id="fehler" hidden>Das Laden hat nicht geklappt. Lade die Seite neu.</p></div>
+<script type="module" src="js/wesen/spiel.js"></script>
+</body>
+</html>

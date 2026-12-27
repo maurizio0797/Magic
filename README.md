@@ -14,6 +14,17 @@ Offene Welt im Browser, für PC und Handy. Erste Stadt: Rheine an der Ems, frei 
 - Neu bauen (Python mit bpy, numpy, scipy, pillow), im Ordner `Welt/skripte`:
   `python texturen.py ../../Spiel/daten`, `python alles.py ../../Spiel/daten`, `python karte.py ../../Spiel/daten`
 
+## Das Spiel: Wesen von Rheine
+
+![Wesen von Rheine](Bilder/wesen-von-rheine.jpg)
+
+Fangen, trainieren, kämpfen: 20 eigene Zauberwesen, 10 Meister und ein Sternendrache. Die Welt ist dieselbe, aber hell und im Comic-Stil.
+
+- Starten: `python3 -m http.server -d Spiel`, dann `http://localhost:8000/wesen.html` öffnen
+- Wesen, Attacken, Wiesen, Meister und Texte ändern: `Spiel/js/wesen/daten.js`
+- Aussehen der Wesen ändern: `Welt/skripte/wesen/wesen.py`, dann dort `python bau.py ../../../Spiel/daten` (Python mit numpy, scikit-image, fast-simplification)
+- Menübilder der Wesen: `Spiel/wesen`
+
 ## Bewohner
 
 ![Bewohner](Bilder/bewohner.jpg)
