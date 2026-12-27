@@ -1,7 +1,7 @@
 // Kamera, Licht, runde Blende und der alte gruene Bildschirm.
 import * as THREE from 'three';
 import * as S from './stoffe.js';
-const LICHT = { draussen: [[.46, .43, .70], [.56, .57, .32]], drinnen: [[.66, .57, .70], [.38, .42, .26]], hoehle: [[.36, .33, .62], [.30, .28, .26]] };   // Schattenfarbe, Sonne
+const LICHT = { titel: [[.66, .61, .78], [.36, .39, .22]], draussen: [[.46, .43, .70], [.56, .57, .32]], drinnen: [[.66, .57, .70], [.38, .42, .26]], hoehle: [[.36, .33, .62], [.30, .28, .26]] };   // Schattenfarbe, Sonne
 export class Bild {
   constructor(canvas, pc, fest) {
     const r = this.r = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: fest }); this.pc = pc; r.toneMapping = THREE.NoToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.BasicShadowMap; r.autoClear = false;
@@ -17,7 +17,7 @@ export class Bild {
   neuesZiel() { const k = 144 / Math.min(this.w / 1.11, this.h), pw = Math.round(this.w * k), ph = Math.round(this.h * k), B = this.u.uB.value.set(Math.round(this.w * this.pr), Math.round(this.h * this.pr)); this.u.uPix.value.set(pw, ph); this.rt?.dispose(); this.rt = this.alt ? new THREE.WebGLRenderTarget(pw * 2, ph * 2, { type: THREE.HalfFloatType }) : null; this.u.t.value = this.rt?.texture || null; S.punktHoehe.value = (this.rt?.height || B.y) / (2 * Math.tan(this.kam.fov * Math.PI / 360)); }
   retro(v) { this.alt = v; this.neuesZiel(); }
   // Wie viele Meter sieht man? Hochkant schmaler, quer breiter
-  get felder() { const a = this.w / this.h; return a < 1.25 ? 10.8 : Math.min(20, 10.4 * a); }
+  get felder() { return Math.min(20, 10.4 * this.w / this.h); }
   // p = Ziel. Die Kamera schaut ein wenig voraus und zieht weich nach.
   richte(p, dt, vx = 0, vz = 0) {
     const f = this.felder * this.nah, a = this.w / this.h, d = f / (2 * Math.tan(this.kam.fov * Math.PI / 360) * a), k = dt ? 1 - Math.exp(-dt * 7) : 1, k2 = dt ? 1 - Math.exp(-dt * 2.2) : 1, b = this.blick; this.vor.x += (vx - this.vor.x) * k2; this.vor.y += (vz - this.vor.y) * k2; V.set(p.x + this.vor.x, p.y, p.z + this.vor.y); b.lerp(V, k); if (dt) this.wackel *= Math.exp(-dt * 6); const s = this.wackel > .01 ? Math.sin(S.zeit.value * 55) * this.wackel * .07 : 0;

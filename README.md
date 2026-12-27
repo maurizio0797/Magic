@@ -8,7 +8,8 @@ Eine offene Welt im Stil alter Handheld-Spiele, mit Blick von oben. Am Anfang w�
 
 - Starten: `python3 -m http.server -d Spiel`, dann `http://localhost:8000` öffnen
 - PC: Pfeile laufen, `Shift` rennen, `E` reden und zaubern, `M` Menü, `R` alter Bildschirm
-- Handy: Steuerkreuz in jede Richtung, A und B
+- Handy: immer quer. Links mit dem Daumen ziehen zum Laufen, ganz nach außen ziehen zum Rennen. Rechts ist ein Knopf, der zeigt, was er gerade tut: Reden, Ansehen oder Zaubern
+- Das Menü oben rechts hat Stadtkarte, Figurenwechsel, Ton, Retro-Bild und Vollbild
 - An Stufen läuft man einfach dagegen, dann springt die Figur
 
 | Was ändern? | Datei |
@@ -25,7 +26,8 @@ Eine offene Welt im Stil alter Handheld-Spiele, mit Blick von oben. Am Anfang w�
 | Figuren tauschen, Namen, Farben, Stimmen | `Spiel/js/figuren_liste.js` |
 | Laufen, Anstoßen, Springen | `Spiel/js/gang.js` |
 | Ablauf, Figurenwahl, Menü | `Spiel/js/spiel.js` |
-| Aussehen der Menüs | `Spiel/spiel.css` |
+| Querformat, Zeichen, Laufknüppel | `Spiel/js/anzeige.js` |
+| Aussehen von Menü, Auswahl und Knöpfen | `Spiel/spiel.css` |
 
 Die ganze Welt entsteht beim Laden aus Code. Es gibt keine Bilddateien für die Karte. Wege, Fluss und Hügel sind geschwungene Linien in `karte.js`.
 

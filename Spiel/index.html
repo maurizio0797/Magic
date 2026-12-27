@@ -3,25 +3,24 @@
 <head>
 <meta charset="utf-8">
 <title>Magic – Die Welt von Rheine</title>
-<meta name="claude:search" content="Magic – Die Welt von Rheine ist eine offene Welt im Stil alter Handheld-Spiele, mit Blick von oben und moderner Grafik. Du wählst einen von vier Zauberern, Aldemar, Ignara, Moosbart oder Frostan, und läufst frei durch Rheine: Marktplatz, Kirche, Kloster, Saline, Emsmühle, Falkenhof, Wald und Hügel. Du redest mit den Bewohnern und zauberst. Keine Kämpfe, keine Aufgaben. Auf Knopfdruck sieht alles aus wie auf einem alten grünen Bildschirm. Läuft am PC und am Handy.">
+<meta name="claude:search" content="Magic – Die Welt von Rheine ist eine offene Welt im Stil alter Handheld-Spiele, mit Blick von oben und buntem Comic-Look. Gespielt wird immer quer. Du wählst einen von vier Zauberern, Aldemar, Ignara, Moosbart oder Frostan, und läufst frei durch Rheine: Marktplatz, Kirche, Kloster, Saline, Emsmühle, Falkenhof, Wald und Hügel. Du redest mit den Bewohnern und zauberst. Keine Kämpfe, keine Aufgaben. Im Menü gibt es eine Stadtkarte und einen Retro-Schalter, dann sieht alles aus wie auf einem alten grünen Bildschirm. Läuft am PC und am Handy.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <script type="importmap">{"imports":{"three":"./bib/three.module.min.js","three/addons/":"./bib/addons/"}}</script>
 <link rel="stylesheet" href="spiel.css">
 </head>
 <body>
-<div id="geraet">
-  <div id="rahmen"><div id="schirm">
-    <canvas id="bild" tabindex="0" aria-label="Spielwelt"></canvas>
-    <div id="ort" role="status"></div>
-    <div id="tasten"><b>Pfeile</b> laufen <b>Shift</b> rennen <b>E</b> reden, zaubern <b>M</b> Menü <b>R</b> alter Bildschirm</div>
-    <div id="rede" hidden><img alt=""><h3></h3><p><span class="da"></span><span class="fehlt"></span></p><i></i></div>
-    <div id="menue" hidden><nav></nav><div id="seite"></div></div>
-    <div id="start"><div id="logo"><h1>Magic</h1><h2>Die Welt von Rheine</h2></div><div id="balken"><i></i></div><h3 id="frage" hidden>Wen möchtest du spielen?</h3><div id="wahl" hidden></div><p id="fehler" hidden>Das Laden hat nicht geklappt. Lade die Seite neu.</p></div>
-  </div><p id="marke">Magic <span>✦</span> Rheine</p></div>
-  <div id="kreuz" aria-label="Steuerkreuz"><i class="hoch"></i><i class="rechts"></i><i class="runter"></i><i class="links"></i><i class="mitte"></i></div>
-  <div id="ab"><button type="button" id="kb" aria-label="B: rennen, zurück">B</button><button type="button" id="ka" aria-label="A: reden, zaubern">A</button></div>
-  <div id="pillen"><button type="button" id="kr">Retro</button><button type="button" id="km">Menü</button></div>
+<div id="buehne">
+  <canvas id="bild" tabindex="0" aria-label="Spielwelt"></canvas>
+  <div id="lauf"><div id="stick" aria-label="Laufen"><i></i></div></div>
+  <div id="ort" role="status"></div>
+  <p id="tipp"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> laufen <kbd>Shift</kbd> rennen</p>
+  <button type="button" id="tat"><kbd>E</kbd><i></i><span></span></button>
+  <div id="rede" hidden><img alt=""><div><h3></h3><p><span class="da"></span><span class="fehlt"></span></p></div><i></i></div>
+  <div id="menue" role="dialog" aria-label="Menü" hidden><canvas id="stadt" aria-label="Karte von Rheine"></canvas><div id="liste"></div></div>
+  <button type="button" id="km" aria-label="Menü"></button>
+  <div id="start"><div id="tafel"><h1>Magic</h1><div id="balken"><i></i></div><div id="auswahl" hidden><div id="wahl" role="radiogroup" aria-label="Figur wählen"></div><h2></h2><b></b><p></p><button type="button" id="los">Spielen</button></div><p id="fehler" hidden>Das Laden hat nicht geklappt. Lade die Seite neu.</p></div></div>
 </div>
+<div id="dreh"><i></i><p>Dreh dein Handy quer</p></div>
 <script type="module" src="js/spiel.js"></script>
 </body>
 </html>
