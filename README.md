@@ -14,16 +14,19 @@ Offene Welt im Browser, für PC und Handy. Erste Stadt: Rheine an der Ems, frei 
 - Neu bauen (Python mit bpy, numpy, scipy, pillow), im Ordner `Welt/skripte`:
   `python texturen.py ../../Spiel/daten`, `python alles.py ../../Spiel/daten`, `python karte.py ../../Spiel/daten`
 
-## Das Spiel: Wesen von Rheine
+## Das Spiel: Abenteuer in Rheine
 
-![Wesen von Rheine](Bilder/wesen-von-rheine.jpg)
+![Abenteuer in Rheine](Bilder/abenteuer.jpg)
 
-Fangen, trainieren, kämpfen: 20 eigene Zauberwesen, 10 Meister und ein Sternendrache. Die Welt ist dieselbe, aber hell und im Comic-Stil.
+Ein Abenteuer im Stil alter Handheld-Spiele: Blick von oben, Schritt für Schritt, mit den vier Zauberern. Weckt 10 Leuchtsteine und öffnet das Weltentor. Ohne Monster, ohne Kämpfe.
 
-- Starten: `python3 -m http.server -d Spiel`, dann `http://localhost:8000/wesen.html` öffnen
-- Wesen, Attacken, Wiesen, Meister und Texte ändern: `Spiel/js/wesen/daten.js`
-- Aussehen der Wesen ändern: `Welt/skripte/wesen/wesen.py`, dann dort `python bau.py ../../../Spiel/daten` (Python mit numpy, scikit-image, fast-simplification)
-- Menübilder der Wesen: `Spiel/wesen`
+- Starten: `python3 -m http.server -d Spiel`, dann `http://localhost:8000/abenteuer.html` öffnen
+- PC: Pfeile laufen, `Shift` rennen, `E` reden und zaubern, `M` Menü, `R` alter Bildschirm
+- Handy: Steuerkreuz, A und B
+- Karten, Häuser und Räume ändern: `Spiel/js/abenteuer/karte.js`
+- Texte ändern: `Spiel/js/abenteuer/texte.js`
+- Musik ändern: `Spiel/js/abenteuer/klang.js`
+- Schriften Fredoka und Pixelify Sans: freie Lizenz (SIL OFL)
 
 ## Bewohner
 

@@ -17,21 +17,13 @@ export function lichtKarteMalen(n) {        // alles Lampenlicht von oben in ein
   const t = new THREE.CanvasTexture(c); t.flipY = false; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; S.lichtkarte.value = t;
 }
 
-// Tag: runde Quellwolken mit klarer Kante und eine Sonne
-const COMICHIMMEL = `
-        { float so=dot(d,uSonne); c+=vec3(1.,.92,.70)*(smoothstep(.9962,.9972,so)*1.2+pow(max(so,0.),60.)*.22); vec2 z=p*.62+vec2(uZeit*.006,uZeit*.002);
-          float w1=wolken(z)+.30*wolken(z*3.1+4.)-.12, w2=wolken(z+normalize(uSonne.xz)*-.10)+.30*wolken((z+normalize(uSonne.xz)*-.10)*3.1+4.)-.12; float a=smoothstep(.555,.585,w1)*smoothstep(.02,.12,h); float li=smoothstep(-.03,.05,w1-w2); vec3 wf=mix(vec3(.66,.80,.97),vec3(1.0,1.0,1.0),li); c=mix(c,wf,a*.96);
-          gl_FragColor=vec4(c,1.);
-          #include <tonemapping_fragment>
-          #include <colorspace_fragment>
-          return; }`;
 export function baueHimmel(szene) {
   const m = new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, depthTest: false, uniforms: { ...S.himmelUniformen },
     vertexShader: 'varying vec3 vD; void main(){ vD=position; vec4 p=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.); gl_Position=p.xyww; }',
     fragmentShader: `varying vec3 vD; ${S.HIMMEL}
       void main(){
-        vec3 d=normalize(vD); vec3 c=himmelsfarbe(d); float h=max(d.y,0.); vec2 p=d.xz/(.18+h);${S.TAG ? COMICHIMMEL : ''} float nacht=smoothstep(.05,.55,h)*(1.-.6*pow(max(dot(d,uSonne),0.),4.));
+        vec3 d=normalize(vD); vec3 c=himmelsfarbe(d); float h=max(d.y,0.); vec2 p=d.xz/(.18+h); float nacht=smoothstep(.05,.55,h)*(1.-.6*pow(max(dot(d,uSonne),0.),4.));
         for(int i=0;i<2;i++){ float k=i==0?95.:190.; vec3 q=d*k; vec3 z=floor(q); float r=hz(z.xy+z.z*17.3); float a=step(i==0?.988:.985,r); vec3 o=fract(q)-.5; float g=exp(-dot(o,o)*(i==0?26.:20.)); float fl=.65+.35*sin(uZeit*(1.+r*40.-39.)*2.+r*900.); c+=mix(vec3(.70,.82,1.),vec3(1.,.86,.66),fract(r*771.))*a*g*fl*nacht*(i==0?2.2:.8); }
         float ms=wolken(d.xz*2.6/(.35+h)+vec2(d.x*3.,1.)); float band=exp(-pow(dot(d,normalize(vec3(.55,.35,.75)))*2.9,2.)); c+=vec3(.20,.17,.42)*band*smoothstep(.38,.75,ms)*nacht*.75;
         vec3 md=normalize(vec3(.52,.42,-.60)); float md_=dot(d,md); float ra=acos(clamp(md_,-1.,1.)); vec3 mx=normalize(cross(vec3(0.,1.,0.),md)),my=cross(md,mx); vec2 mu=vec2(dot(d,mx),dot(d,my))/.052; float sch=smoothstep(1.,.96,length(mu)); 

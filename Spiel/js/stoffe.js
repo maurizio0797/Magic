@@ -1,7 +1,7 @@
 // Oberflaechen, Himmel, Nebel und Lampenlicht. Alles Feste in der Welt nutzt einen gemeinsamen Stoff.
 import * as THREE from 'three';
 
-export const TAG = !!globalThis.MAGIC_TAG;   // heller Tag im Comic-Look (wesen.html), sonst Abend (index.html)
+export const TAG = !!globalThis.MAGIC_TAG;   // heller Tag im Comic-Look (abenteuer.html), sonst Abend (index.html)
 export const zeit = { value: 0 };
 export const wach = { value: 0 };            // 0..1: wie viele Leuchtsteine schon wach sind
 export const SONNE = (TAG ? new THREE.Vector3(-0.50, 0.74, 0.46) : new THREE.Vector3(-0.62, 0.36, 0.55)).normalize();

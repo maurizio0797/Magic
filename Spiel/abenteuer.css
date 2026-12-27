@@ -1,0 +1,124 @@
+@font-face{font-family:Fredoka;src:url(schrift/fredoka-latin-wght-normal.woff2);font-weight:300 700}
+@font-face{font-family:Pixel;src:url(schrift/pixelify-sans-latin-wght-normal.woff2);font-weight:400 700}
+:root{--tinte:#2b1b3d;--papier:#fffaf0;--gold:#ffd23f;--rot:#e84a5f;--f:#ffd23f;--schale:#5b3f94;--schale2:#46307a;--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px);--o:env(safe-area-inset-top,0px);--u:env(safe-area-inset-bottom,0px);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#120a1e;color:var(--tinte);font:500 17px/1.3 Fredoka,ui-rounded,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid #4fb8ff;outline-offset:2px}
+h1,h2,h3,p{margin:0}
+#geraet,#rahmen{position:fixed;inset:0}
+#schirm{position:absolute;inset:0;overflow:hidden;background:#120a1e;container-type:size}
+#bild{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
+#marke,#kreuz,#ab{display:none}
+/* Anzeigen im Bild */
+#steine{position:absolute;left:14px;top:14px;display:flex;gap:4px;background:rgba(43,27,61,.72);border-radius:14px;padding:6px 9px}
+#steine i{width:11px;height:17px;clip-path:polygon(50% 0,100% 30%,100% 78%,50% 100%,0 78%,0 30%);background:#6d6480;transition:background .6s}
+#splitter{position:absolute;left:14px;top:50px;background:rgba(43,27,61,.72);color:#fff;border-radius:14px;padding:3px 12px 4px 8px;display:flex;gap:6px;align-items:center;font-weight:600}
+#splitter i,.stern{width:18px;height:18px;background:var(--gold);clip-path:polygon(50% 0,63% 34%,100% 38%,72% 60%,81% 98%,50% 77%,19% 98%,28% 60%,0 38%,37% 34%);display:inline-block}
+#ort{position:absolute;top:14px;left:50%;translate:-50% -90px;background:var(--papier);border:3px solid var(--tinte);border-radius:0 0 16px 16px;border-top-width:3px;padding:5px 22px 7px;font-weight:600;font-size:19px;white-space:nowrap;transition:translate .4s;border-radius:16px}
+#ort.da{translate:-50% 0}
+#meldung{position:absolute;left:50%;top:30%;translate:-50% 0;scale:.6;opacity:0;transition:.35s cubic-bezier(.3,1.6,.6,1);text-align:center;pointer-events:none;width:max-content;max-width:92%}
+#meldung.da{opacity:1;scale:1}
+#meldung b{display:block;background:var(--f);border:4px solid var(--tinte);border-radius:20px;padding:8px 24px 10px;font-weight:600;font-size:clamp(21px,5cqw,36px);line-height:1.1}
+#meldung span{display:inline-block;background:var(--tinte);color:#fff;border-radius:0 0 14px 14px;padding:5px 18px 7px;margin-top:-2px}
+#tasten{position:absolute;right:14px;bottom:12px;font-size:14px;color:#fff;background:rgba(43,27,61,.72);border-radius:14px;padding:6px 14px 7px}
+#tasten b{font-weight:600;margin-left:9px;color:var(--gold)}#tasten b:first-child{margin-left:0}
+.touch #tasten,.redet #tasten,.menue #tasten,.titel #tasten,.titel #steine,.titel #splitter,.titel #gruppe,.titel #ort,.film #tasten{display:none}
+/* Textkasten */
+#rede{position:absolute;left:50%;bottom:14px;translate:-50% 0;width:min(760px,calc(100% - 24px));background:var(--papier);border:4px solid var(--tinte);border-radius:18px;box-shadow:inset 0 0 0 3px var(--papier),inset 0 0 0 6px var(--f);padding:20px 24px 20px 148px;min-height:122px;font-size:21px;line-height:1.32;cursor:pointer}
+#rede.ohne{padding-left:26px}
+#rede img{position:absolute;left:18px;bottom:8px;width:116px;height:116px;object-fit:contain;object-position:bottom}
+#rede.ohne img,#rede.ohne h3{display:none}
+#rede h3{position:absolute;left:142px;top:-20px;background:var(--f);border:4px solid var(--tinte);border-radius:12px;padding:1px 14px 3px;font-size:17px;font-weight:600;line-height:1.25}
+#rede .fehlt{visibility:hidden}
+#rede>i{position:absolute;right:20px;bottom:13px;border:9px solid transparent;border-top:12px solid var(--rot);border-bottom:0;animation:hupf .6s infinite alternate steps(2)}
+#rede.tippt>i,#rede.fragt>i{display:none}
+@keyframes hupf{to{transform:translateY(5px)}}
+#antworten{position:absolute;right:0;bottom:calc(100% + 12px);background:var(--papier);border:4px solid var(--tinte);border-radius:16px;padding:8px;display:flex;flex-direction:column;min-width:210px}
+#antworten button{text-align:left;padding:8px 16px 9px 34px;border-radius:10px;position:relative}
+#antworten button.an{background:var(--gold)}
+#antworten button.an::before{content:"";position:absolute;left:13px;top:50%;translate:0 -50%;border:7px solid transparent;border-left:11px solid var(--tinte);border-right:0}
+/* Die vier */
+#gruppe{position:absolute;left:14px;bottom:calc(12px + var(--u));display:flex;gap:8px}
+.redet #gruppe,.menue #gruppe,.film #gruppe{opacity:0;pointer-events:none}
+#gruppe button{width:60px;height:60px;border-radius:50%;background:var(--papier);border:3px solid var(--tinte);overflow:hidden;opacity:.86;position:relative;transition:transform .15s}
+#gruppe button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#gruppe button.an{background:var(--f);transform:scale(1.14);opacity:1;box-shadow:0 0 0 3px var(--f)}
+#pillen{position:absolute;right:calc(14px + var(--r));top:calc(14px + var(--o));display:flex;gap:8px}
+#pillen button{background:var(--papier);border:3px solid var(--tinte);border-radius:14px;padding:5px 14px 6px;font-weight:600;font-size:15px;box-shadow:0 3px 0 var(--tinte)}
+#pillen button:active{transform:translateY(3px);box-shadow:none}
+.redet #pillen,.menue #pillen,.titel #pillen,.film #pillen{visibility:hidden}
+/* Menue */
+#menue{position:absolute;inset:0;background:rgba(18,10,30,.82);display:flex;flex-direction:column;align-items:center;gap:10px;padding:calc(12px + var(--o)) 12px 12px}
+#menue nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;flex:none}
+#menue nav button,.knopf{background:var(--papier);border:3px solid var(--tinte);border-radius:13px;padding:6px 14px 7px;font-weight:600;font-size:16px}
+#menue nav button.an{background:var(--gold)}
+#seite{background:var(--papier);border:4px solid var(--tinte);border-radius:18px;padding:16px;width:min(640px,100%);flex:1;min-height:0;overflow:auto;touch-action:pan-y;overscroll-behavior:contain}
+#seite h3{font-size:20px;font-weight:600;margin-bottom:8px}
+#seite ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+#seite li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;line-height:1.25}
+#seite li i{width:18px;height:27px;clip-path:polygon(50% 0,100% 30%,100% 78%,50% 100%,0 78%,0 30%);background:#b9b0c4;margin-top:2px}
+#seite li i.stern{width:24px;height:24px;background:var(--gold);clip-path:polygon(50% 0,63% 34%,100% 38%,72% 60%,81% 98%,50% 77%,19% 98%,28% 60%,0 38%,37% 34%)}
+#seite li b{font-weight:600;display:block}#seite li span{font-size:15px}
+#stadt{display:block;margin:0 auto;height:100%;max-width:100%;object-fit:contain;image-rendering:pixelated}
+.knopf{display:block;width:100%;margin-bottom:10px;text-align:left;padding:10px 16px 11px;font-size:18px}
+/* Titel und Ende */
+#start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7cqh 16px 8cqh;transition:opacity .5s;background:linear-gradient(rgba(18,10,40,.45),transparent 45%,transparent 60%,rgba(18,10,40,.5))}
+#start.laedt{background:#241640}
+#start.weg{opacity:0;pointer-events:none}
+#logo{text-align:center}
+#logo h1{font-weight:700;font-size:clamp(64px,min(21cqw,24cqh),190px);line-height:.9;color:var(--gold);-webkit-text-stroke:clamp(8px,1.6cqw,16px) var(--tinte);paint-order:stroke fill;letter-spacing:-.02em}
+#logo h2{display:inline-block;background:var(--papier);border:4px solid var(--tinte);border-radius:16px;padding:4px 20px 7px;font-size:clamp(18px,4.4cqw,32px);font-weight:600;margin-top:8px}
+#balken{width:min(320px,70%);height:18px;border:4px solid var(--papier);border-radius:12px;padding:2px}#balken i{display:block;height:100%;width:0;background:var(--gold);border-radius:6px;transition:width .3s}
+#los{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#los button{background:var(--gold);border:4px solid var(--tinte);border-radius:20px;font-size:21px;font-weight:600;padding:10px 24px 12px;box-shadow:0 5px 0 var(--tinte)}
+#los button:active{transform:translateY(5px);box-shadow:none}
+#weiter:not([hidden])+#neu{background:var(--papier)}
+#fehler{background:var(--papier);padding:10px 18px;border-radius:12px}
+#ende{position:absolute;inset:0;background:#120a1e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:20px;font-size:20px}
+#ende h1{color:var(--gold);font-size:clamp(34px,9cqw,68px);line-height:1}
+#ende .bilder{display:flex;justify-content:center}#ende .bilder img{width:min(21cqw,150px)}
+#ende button{background:var(--gold);color:var(--tinte);border-radius:18px;padding:10px 26px 12px;font-weight:600}
+/* Alter gruener Bildschirm */
+.retro{--papier:#c4cf4a;--gold:#8fa31a;--tinte:#12280f;--rot:#12280f;--f:#8fa31a!important}
+.retro #schirm{font-family:Pixel,monospace;letter-spacing:.01em}
+.retro #schirm img{filter:grayscale(1) contrast(1.5) sepia(1) hue-rotate(35deg) saturate(2.4) brightness(.82)}
+.retro #steine,.retro #splitter,.retro #tasten{background:#12280f}.retro #steine i{background:#3c5a24}.retro #steine i.an{background:#c4cf4a!important}.retro #tasten b{color:#c4cf4a}
+.retro #rede,.retro #rede h3,.retro #antworten,.retro #antworten button,.retro #ort,.retro #meldung b,.retro #meldung span,.retro #seite,.retro #menue nav button,.retro .knopf,.retro #steine,.retro #splitter,.retro #tasten{border-radius:0}
+.retro #rede{font-size:23px}.retro #menue{background:rgba(18,40,15,.86)}
+/* Handy quer: Tasten liegen auf dem Bild */
+.touch #kreuz{display:block;position:absolute;left:calc(18px + var(--l));bottom:calc(16px + var(--u));width:158px;height:158px;opacity:.86;touch-action:none}
+.touch #ab{display:block;position:absolute;right:calc(16px + var(--r));bottom:calc(16px + var(--u));width:176px;height:138px;opacity:.9}
+#kreuz i{position:absolute;background:#2c2138;pointer-events:none}
+#kreuz .hoch,#kreuz .runter{left:34%;width:32%;height:36%}#kreuz .links,#kreuz .rechts{top:34%;height:32%;width:36%}
+#kreuz .hoch{top:0;border-radius:12px 12px 0 0}#kreuz .runter{bottom:0;border-radius:0 0 12px 12px}#kreuz .links{left:0;border-radius:12px 0 0 12px}#kreuz .rechts{right:0;border-radius:0 12px 12px 0}
+#kreuz .mitte{left:33%;top:33%;width:34%;height:34%;background:radial-gradient(#1f1629 38%,#2c2138 42%)}
+#kreuz i.an{background:#55437a}
+#ab button{position:absolute;width:82px;height:82px;border-radius:50%;background:var(--knopf,#d8436a);color:#fff;font-weight:700;font-size:28px;box-shadow:0 6px 0 rgba(0,0,0,.35),inset 0 3px 0 rgba(255,255,255,.28);touch-action:none}
+#ab button.an{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+#ka{right:0;top:0}#kb{left:0;bottom:0;--knopf:#8a5bd8}
+.touch.quer #gruppe{left:50%;translate:-50% 0;gap:6px}.touch.quer #gruppe button{width:46px;height:46px}
+.touch.quer.redet #kreuz,.touch.quer.redet #ab,.touch.titel #kreuz,.touch.titel #ab,.touch.quer.menue #kreuz,.touch.quer.menue #ab{opacity:0;pointer-events:none}
+/* Handy hochkant: wie ein kleines Spielgeraet */
+.hochkant #geraet{background:linear-gradient(160deg,#7552bd,var(--schale) 40%,var(--schale2));}
+.hochkant #rahmen{inset:calc(10px + var(--o)) 10px auto;height:var(--h);background:#2a2036;border-radius:18px 18px 46px 18px;box-shadow:inset 0 3px 10px #000,0 2px 0 rgba(255,255,255,.22)}
+.hochkant #schirm{inset:12px 12px 30px;border-radius:6px}
+.hochkant #marke{display:block;position:absolute;left:0;right:0;bottom:6px;text-align:center;color:#cbbbe8;font-weight:600;font-size:13px;letter-spacing:.02em}#marke span{color:var(--gold)}
+.hochkant #gruppe{left:0;right:0;bottom:auto;top:calc(var(--h) + 22px + var(--o));justify-content:center;gap:12px}
+.hochkant #gruppe button{width:52px;height:52px;opacity:1}
+.hochkant.redet #gruppe,.hochkant.film #gruppe{opacity:.55}
+.hochkant #kreuz{left:20px;bottom:calc(74px + var(--u));width:min(164px,41vw);height:min(164px,41vw);opacity:1}
+.hochkant #ab{right:16px;bottom:calc(92px + var(--u));width:min(176px,44vw);height:132px;opacity:1}
+.hochkant #ab button{width:min(80px,20.5vw);height:min(80px,20.5vw)}
+.hochkant #pillen{left:0;right:0;top:auto;bottom:calc(18px + var(--u));justify-content:center;gap:16px;visibility:visible!important}
+.hochkant #pillen button{background:#3a2a60;color:#e6dcf8;border:0;border-radius:20px;font-size:14px;padding:7px 18px 8px;box-shadow:0 3px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.2)}
+.hochkant.titel #kreuz,.hochkant.titel #ab{opacity:1}
+.hochkant #steine{left:8px;top:8px;padding:4px 7px;gap:3px}.hochkant #steine i{width:8px;height:13px}.hochkant #splitter{left:8px;top:36px;font-size:14px;padding:1px 9px 2px 6px}
+.hochkant #ort{font-size:16px;top:38px;padding:3px 14px 5px}
+.hochkant #rede{bottom:8px;width:calc(100% - 14px);padding:15px 14px 14px 88px;min-height:98px;font-size:17px;border-width:3px}.hochkant #rede.ohne{padding-left:18px}
+.hochkant #rede img{left:9px;bottom:7px;width:74px;height:74px}.hochkant #rede h3{left:82px;top:-17px;font-size:15px;border-width:3px;padding:0 11px 2px}
+.hochkant.retro #rede{font-size:18px}.hochkant #antworten{min-width:180px;border-width:3px;font-size:16px}
+.hochkant #menue nav{gap:4px;flex-wrap:nowrap}.hochkant #menue nav button{font-size:14px;padding:4px 8px 5px;border-width:2px}.hochkant #seite{padding:11px;font-size:15px}.hochkant #seite li span{font-size:14px}
+.hochkant #start{padding:5cqh 10px 6cqh}.hochkant #los button{font-size:18px;padding:8px 18px 10px}
+@media (prefers-reduced-motion:reduce){#rede>i{animation:none}}

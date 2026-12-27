@@ -9,7 +9,7 @@ import { BEWOHNER } from './bewohner_liste.js';
 const $ = s => document.querySelector(s), PI2 = Math.PI * 2, winkel = d => { d %= PI2; return d > Math.PI ? d - PI2 : d < -Math.PI ? d + PI2 : d; }, sanft = (dt, k) => 1 - Math.exp(-dt * k);
 const V = new THREE.Vector3(), Q = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), OBEN = new THREE.Vector3(0, 1, 0);
 
-export class Bewohner {
+class Bewohner {
   constructor(d, i) {
     Object.assign(this, { gross: 1, flug: 0, mal: 1 }, d); this.i = i; this.f = new THREE.Color(d.farbe); this.o = new THREE.Group(); this.p = this.o.position; this.p.set(d.x, G.stand(d.x, d.z, G.hoehe(d.x, d.z) + .3).h, d.z);
     this.t = i * 1.7; this.wart = 2 + i % 4; this.geh = 0; this.red = 0; this.kopfDreh = 0; this.gegruesst = -99; this.thema = 0; this.da = false; this.d = 1e9; this.funk = 0;
