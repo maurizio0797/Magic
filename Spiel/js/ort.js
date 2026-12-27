@@ -1,7 +1,7 @@
 // Baut aus einer Karte eine sichtbare Welt: Boden, Haeuser, Pflanzen, Dinge zum Benutzen.
 import * as THREE from 'three';
-import * as S from '../stoffe.js';
-import { schein } from '../welt.js';
+import * as S from './stoffe.js';
+import { schein } from './stoffe.js';
 import { baueBoden, hoehen, STUFE } from './boden.js';
 import * as B from './bau.js';
 import { STEINE } from './karte.js';

@@ -217,40 +217,6 @@ def rad():
     for i in range(16): a=2*pi*i/16; b.kiste((R*.98*cos(a),R*.98*sin(a),0),(.9,.08,1.9),'holz','#7a6248',rz(a))
     b.dreh([(.0,-1.6),(.35,-1.6),(.35,1.6),(.0,1.6)],8,'holz','#5a4232') ; P=b.P[-1].copy(); N=b.N[-1].copy(); b.P[-1]=np.c_[P[:,0],P[:,2],-P[:,1]]; b.N[-1]=np.c_[N[:,0],N[:,2],-N[:,1]]
     return b.fertig(0,boden=False)
-BR=dict(l=52,w=6.4,steig=2.6)
-def deck(x): return BR['steig']*(1-(x/(BR['l']/2))**2)
-def bruecke():
-    """Nepomukbruecke: Steinbruecke mit vier Boegen, Laternen und dem heiligen Nepomuk. Laeuft entlang x."""
-    b=Bau('bruecke',28); l,w=BR['l'],BR['w']; n=4; br=l*.84/n
-    def bogen(x):
-        t=(x+l*.42)/br
-        if t<0 or t>n: return -5.5
-        q=(t%1-.5)*2; q/=.80; return -5.5 if abs(q)>1 else -2.6+3.6*math.sqrt(1-q*q)+.25*deck(x)
-    X=np.linspace(-l/2,l/2,121)
-    for s in (0,1):
-        for x0,x1 in zip(X,X[1:]):
-            y0,y1=bogen(x0),bogen(x1); q=[(x0,y0,w/2),(x1,y1,w/2),(x1,deck(x1)+.9,w/2),(x0,deck(x0)+.9,w/2)]
-            if s: q=[(-x,y,-z) for x,y,z in q]
-            b.quad(*q,'sandstein',SAND,1,4,o=(0,0,0))
-    for x0,x1 in zip(X,X[1:]):
-        y0,y1=bogen(x0),bogen(x1); b.quad((x0,y0,-w/2),(x1,y1,-w/2),(x1,y1,w/2),(x0,y0,w/2),'sandstein','#c8bca8',1,4)
-        
-    m=40; X2=np.linspace(-l/2,l/2,m+1)
-    for x0,x1 in zip(X2,X2[1:]):
-        b.quad((x0,deck(x0),w/2-.45),(x1,deck(x1),w/2-.45),(x1,deck(x1),-w/2+.45),(x0,deck(x0),-w/2+.45),'pflaster','#ffffff',1,4,o=(0,0,0))
-        for s in (-1,1):
-            b.quad(*((lambda q:q if s<0 else [q[1],q[0],q[3],q[2]])([(x0,deck(x0),s*(w/2-.45)),(x1,deck(x1),s*(w/2-.45)),(x1,deck(x1)+.9,s*(w/2-.45)),(x0,deck(x0)+.9,s*(w/2-.45))])),'sandstein','#e8dcc4')
-            c=((x0+x1)/2,(deck(x0)+deck(x1))/2+.97,s*(w/2-.22)); b.kiste(c,((x1-x0)*1.02,.18,.66),'sandstein','#fff6e4',rz(math.atan2(deck(x1)-deck(x0),x1-x0)),'vhlrou',.012)
-    for i in range(n+1):
-        x=-l*.42+br*i
-        for s in (-1,1): b.dreh([(1.35,-5.5),(1.35,-1.0),(.1,.4)],6,'sandstein','#e8dcc4',(x,0,s*w/2),True); 
-        if i in (0,1,3,4):
-            for s in (-1,1): b.kiste((x,deck(x)+1.25,s*(w/2-.22)),(.8,.75,.8),'sandstein','#fff6e4',None,'vhlro',.02); laternenpfahl(b,(x,deck(x)+1.6,s*(w/2-.22)),1.7)
-    x=0; z=-(w/2-.1)                        # Nepomuk
-    b.kiste((x,deck(x)+1.3,z),(1.5,1.4,1.3),'sandstein','#fff6e4',None,'vhlro',.02); y=deck(x)+2.0
-    b.dreh([(.48,0),(.40,.5),(.30,1.2),(.36,1.55),(.12,1.75),(.10,1.8)],10,'sandstein','#e4dac6',(x,y,z)); b.busch((x,y+1.98,z),.2,'#efe4d0','sandstein',9); b.kiste((x,y+2.2,z),(.36,.14,.36),'sandstein','#d8ccb4',ry(.4),'vhlro'); b.balken((x-.45,y+.7,z+.3),(x+.25,y+1.75,z+.3),.07,.07,'metall','#ffd070'); b.balken((x-.12,y+1.35,z+.3),(x+.24,y+1.2,z+.3),.07,.07,'metall','#ffd070')
-    for i in range(5): a=2*pi*i/5; b.busch((x+.48*cos(a),y+2.35+.1*sin(a*2),z+.48*sin(a)),.07,'#fff0a0','metall',5)
-    b.lampe((x,y,z+1),'#ffe08a',1,5); return b.fertig(0,weite=3,boden=False)
 def laternenpfahl(b,p,h=3.4,col='#ffb35c'):
     with b.an(p):
         b.dreh([(.17,0),(.13,.25),(.065,.4),(.05,h-.5),(.09,h-.42)],7,'metall','#4d4540'); b.dreh([(.10,h-.42),(.19,h-.36),(.25,h+.14),(.0,h+.15)],6,'fenster','#ffffff'); b.dreh([(.32,h+.13),(.12,h+.38),(.03,h+.44),(.05,h+.56),(.0,h+.6)],6,'metall','#4d4540')
@@ -278,24 +244,6 @@ def portal():
         if abs(math.sin(a))<.25: continue
         h=r.uniform(2.2,3.8); b.kiste((9.2*cos(a),h/2-.1,9.2*sin(a)),(1.2,h,.8),'fels','#d8d4e0',ry(-a)@rz(r.uniform(-.08,.08)),'vhlro',.14)
     b.lampe((0,2,2),'#a98bff',1.6,11); b.lampe((0,2,-2),'#a98bff',1.6,11); b.box_=[[4.6,0,.8,.8,6],[-4.6,0,.8,.8,6]]; return b.fertig(0,weite=3)
-def insel(nr,R,seed,was):
-    """schwebende Insel, Oberkante bei y=0"""
-    b=Bau(f'insel{nr}',seed); r=b.r; ph=[r.uniform(0,6.28) for _ in range(6)]
-    rand=lambda a:R*(1+.13*sin(3*a+ph[0])+.08*sin(5*a+ph[1])+.05*sin(9*a+ph[2]))
-    b.netz(lambda u,v:np.array([rand(2*pi*u)*v**.9*sin(2*pi*u),(.8*(1-v)**1.0+.35*sin(v*5+ph[3])*(1-v)-.25*v**6)*R*.12,rand(2*pi*u)*v**.9*cos(2*pi*u)])[[0,1,2]],36,8,'gras','#ffffff',True,False)
-    def un(u,v): a=2*pi*u; k=(1-v)**.62; zack=1+.22*sin(7*a+v*7+ph[4])*v+.12*sin(13*a+v*11); return np.array([rand(a)*k*zack*sin(a),-.03*R-R*1.35*v**1.25*(1+.12*sin(4*a+ph[5])),rand(a)*k*zack*cos(a)])
-    b.netz(un,36,12,'fels',lambda u,v:mul_('#efe6ff',1-.35*v),True,True)
-    for i in range(int(R*1.2)): a=r.uniform(0,6.28); l=r.uniform(.12,.4)*R; q=np.array([rand(a)*.97*sin(a),-.02*R,rand(a)*.97*cos(a)]); b.rohr([q,q+[.03*R*sin(a),-l*.5,.03*R*cos(a)],q+[0,-l,0]],lambda t:.09*(1-t)+.02,4,'blattwerk','#ffffff',4)
-    for i in range(5): a=r.uniform(0,6.28); h=r.uniform(.12,.3)*R; q=np.array([.4*R*sin(a),-R*.72,.4*R*cos(a)]); b.dreh([(.0,-h),(h*.28,-h*.3),(h*.2,.4*h),(0,.6*h)],5,'kirchenfenster',(1,1,1),q)
-    if was=='turm':
-        b.dreh([(2.6,-.5),(2.3,4),(2.4,8.4)],10,'sandstein',SAND,(0,.6,0),True); b.dreh([(2.8,8.3),(2.9,8.9),(2.3,8.9)],10,'sandstein','#fff8ea',(0,.6,0),True); helm(b,(0,.6,0),3.2,8.9,17,10,'dachziegel','#d8b8ff'); knauf(b,(0,17.4,0),.9)
-        for y,a in ((1,.314),(3.4,1.57),(5.8,.314),(5.8,2.83),(3.4,4.08),(6,5.34)): b.fenster((2.3*sin(a),.6+y,2.3*cos(a)),.9,1.5,'#fff0d8',ry(a),bogen='rund',lage='sandstein',an=True)
-    b.lampe((0,2,0),'#ffb35c',.0,1); return b.fertig(0,boden=False,weite=4)
-def wehr(l=36):
-    b=Bau('wehr',34); r=b.r
-    for i in range(30): x=(-.5+(i+.5)/30)*l; b.kiste((x,-.15+r.uniform(-.06,.05),0),(l/30*1.02,1.5,1.7),'fels','#d8d8e0',None,'vhlro',.08); b.kiste((x+r.uniform(-.2,.2),-1.3+r.uniform(-.2,.1),1.6+r.uniform(-.3,.3)),(1.1,1.0,1.1),'fels','#b8bac8',ry(r.random()),'vhlro',.14)
-    for i in range(10): x=(-.5+(i+.5)/10)*l; b.balken((x,-1.5,-.95),(x,1.15+r.uniform(-.1,.1),-.95),.28,.28,'holz','#6a5444')
-    return b.fertig(0,boden=False)
 # ---- Kleinteile
 def stand(nr,seed,c1):
     b=Bau(f'stand{nr}',seed); r=b.r
@@ -326,41 +274,10 @@ def bank():
     for y in (.72,.94): b.kiste((0,y,-.32-.1*(y-.7)),(1.9,.16,.06),'holz','#9a7050',None,'vhlrou',.012,0)
     for x in (-.75,.75): b.kiste((x,.23,0),(.16,.46,.5),'sandstein','#d8ccb8'); b.balken((x,.4,-.26),(x,1.06,-.38),.08,.06,'metall','#4a4038')
     b.box_=[[0,0,1,.4,1]]; return b.fertig(.05)
-def pilz(nr,seed,cap):
-    """Leuchtpilze"""
-    b=Bau(f'pilz{nr}',seed); r=b.r
-    for i in range(5): 
-        a=r.uniform(0,6.28); d=0 if i==0 else r.uniform(.35,.9); s=1 if i==0 else r.uniform(.3,.65); c=(d*sin(a),0,d*cos(a)); b.rohr([c,(c[0]+.05*s,.5*s,c[2]),(c[0]+.12*s,1.0*s,c[2]+.05*s)],lambda t:(.13-.05*t)*s,7,'putz','#e8e2ff'); t=(c[0]+.12*s,.93*s,c[2]+.05*s); b.dreh([(.62*s,-.06*s),(.55*s,.18*s),(.32*s,.42*s),(.0,.52*s)],12,'stoff',cap,t); b.dreh([(.0,.10*s),(.35*s,.02*s),(.61*s,-.06*s)],12,'fenster','#ffffff',t)
-    b.lampe((0,.5,0),cap,1,4); return b.fertig(0)
-def fels_(nr,seed):
-    b=Bau(f'fels{nr}',seed); r=b.r; ph=[(np.array([r.gauss(0,1) for _ in range(3)]),r.uniform(.6,.95)) for _ in range(14)]
-    def f(u,v):
-        d=np.array([sin(pi*v)*sin(2*pi*u),-cos(pi*v),sin(pi*v)*cos(2*pi*u)]); k=1.
-        for a,h in ph:
-            x=d@a/np.linalg.norm(a)
-            if x>0: k=min(k,h/x)
-        return d*k*[1.2,.85,1.]+[0,.25,0]
-    b.netz(f,16,10,'fels','#ffffff',True); b.box_=[[0,0,.9,.8,.9]]; return b.fertig(0)
-def wegweiser():
-    b=Bau('wegweiser',44); b.balken((0,0,0),(0,3,0),.17,.17)
-    for y,a,s in ((2.6,.2,1),(2.15,-1.2,-1),(1.7,2.2,1)):
-        with b.an((0,y,0),ry(a)): b.kiste((s*.62,0,.1),(1.3,.32,.06),'holz','#a87c56',rz(.05*s),'vhlrou',.02); b.kiste((s*1.32,0,.1),(.23,.23,.055),'holz','#a87c56',rz(pi/4),'vhlrou',.01)
-    b.laterne((0,2.7,.05)); b.box_=[[0,0,.2,.2,3]]; return b.fertig(.15)
-def zaun():
-    b=Bau('zaun',45)
-    for x in (-1.5,0,1.5): b.balken((x,0,0),(x,1.1+b.r.uniform(-.08,.08),0),.13,.13,'holz','#8a6a50')
-    for y in (.45,.85): b.balken((-1.6,y,.08),(1.6,y+b.r.uniform(-.06,.06),.08),.11,.06,'holz','#94735a')
-    return b.fertig(.05)
 def leuchtstein():
     """grosser Leuchtstein: Sockel; der Kristall ist ein eigenes Netz"""
     b=Bau('steinsockel',46); 
     for r_,y in ((1.5,.22),(1.15,.45)): b.dreh([(r_,0),(r_,y),(.05,y)],8,'fels','#e4e0ee',(0,0,0),True)
     for i in range(6): a=2*pi*i/6; b.kiste((1.0*sin(a),.75,1.0*cos(a)),(.26,.9,.2),'fels','#e4e0ee',ry(a)@rx(.32),'vhlro',.03)
     b.box_=[[0,0,1.2,1.2,1]]; return b.fertig(0)
-def kristall():
-    b=Bau('kristall',47); r=b.r
-    for i in range(6):
-        s=1 if i==0 else r.uniform(.35,.6); a=r.uniform(0,6.28)
-        with b.an((0 if i==0 else .28*sin(a),0,0 if i==0 else .28*cos(a)),rz(0 if i==0 else r.uniform(-.5,.5))@rx(0 if i==0 else r.uniform(-.5,.5))): b.dreh([(.0,-.1),(.26*s,.35*s),(.30*s,1.1*s),(.0,1.75*s)],6,'putz','#ffffff',(0,0,0),True)
-    return b.fertig(0,boden=False,ao=False)
-ORTE=[dionysius,basilika,falkenhof,bentlage,gradierwerk,muehle,rad,bruecke,laterne_,brunnen,portal,lambda:insel(1,16,51,'turm'),lambda:insel(2,10,52,''),lambda:insel(3,6,53,''),wehr,lambda:stand(1,61,'#e8604c'),lambda:stand(2,62,'#6a86d8'),lambda:stand(3,63,'#e0a94a'),fass,kisten,bank,lambda:pilz(1,64,'#58d8e8'),lambda:pilz(2,65,'#b08cff'),lambda:fels_(1,66),lambda:fels_(2,67),wegweiser,zaun,leuchtstein,kristall]
+ORTE=[dionysius,basilika,falkenhof,bentlage,gradierwerk,muehle,rad,laterne_,brunnen,portal,lambda:stand(1,61,'#e8604c'),lambda:stand(2,62,'#6a86d8'),lambda:stand(3,63,'#e0a94a'),fass,kisten,bank,leuchtstein]

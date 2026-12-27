@@ -1,42 +1,39 @@
 # Magic
 
-## Die Welt: Rheine
-
-![Rheine](Bilder/welt-rheine.jpg)
-
-Offene Welt im Browser, für PC und Handy. Erste Stadt: Rheine an der Ems, frei nachgebaut.
-
-- Spiel: Ordner `Spiel`. Lokal starten: `python3 -m http.server -d Spiel`, dann `http://localhost:8000` öffnen.
-- Figuren tauschen: `Spiel/js/figuren_liste.js`
-- Bewohner ändern (Texte, Orte, Namen): `Spiel/js/bewohner_liste.js`
-- Karte ändern: `Welt/skripte/karte.py`
-- Häuser und Orte ändern: `Welt/skripte/haeuser.py`, `orte.py`, `natur.py`
-- Neu bauen (Python mit bpy, numpy, scipy, pillow), im Ordner `Welt/skripte`:
-  `python texturen.py ../../Spiel/daten`, `python alles.py ../../Spiel/daten`, `python karte.py ../../Spiel/daten`
-
 ## Das Spiel: Abenteuer in Rheine
 
 ![Abenteuer in Rheine](Bilder/abenteuer.jpg)
 
 Ein Abenteuer im Stil alter Handheld-Spiele: Blick von oben, Schritt für Schritt, mit den vier Zauberern. Weckt 10 Leuchtsteine und öffnet das Weltentor. Ohne Monster, ohne Kämpfe.
 
-- Starten: `python3 -m http.server -d Spiel`, dann `http://localhost:8000/abenteuer.html` öffnen
+- Starten: `python3 -m http.server -d Spiel`, dann `http://localhost:8000` öffnen
 - PC: Pfeile laufen, `Shift` rennen, `E` reden und zaubern, `M` Menü, `R` alter Bildschirm
 - Handy: Steuerkreuz, A und B
-- Karten, Häuser und Räume ändern: `Spiel/js/abenteuer/karte.js`
-- Texte ändern: `Spiel/js/abenteuer/texte.js`
-- Musik ändern: `Spiel/js/abenteuer/klang.js`
-- Schriften Fredoka und Pixelify Sans: freie Lizenz (SIL OFL)
+
+| Was ändern? | Datei |
+|---|---|
+| Karten, Häuser, Räume, Plätze der Leute | `Spiel/js/karte.js` |
+| Texte | `Spiel/js/texte.js` |
+| Musik und Geräusche | `Spiel/js/klang.js` |
+| Figuren tauschen, Namen, Farben, Stimmen | `Spiel/js/figuren_liste.js` |
+| Spielregeln | `Spiel/js/regeln.js` |
+| Ablauf und Geschichte | `Spiel/js/spiel.js` |
+| Aussehen der Menüs | `Spiel/spiel.css` |
+
+Kirchen, Tor, Buden und Zauberbaum baut `Welt/skripte` (Python mit bpy, numpy, pillow):
+`python texturen.py ../../Spiel/daten`, `python alles.py ../../Spiel/daten`
+
+Schriften Fredoka und Pixelify Sans: freie Lizenz (SIL OFL)
 
 ## Bewohner
 
 ![Bewohner](Bilder/bewohner.jpg)
 
-Zwölf Leute wohnen in Rheine. Keiner davon ist ein Zauberer. Reden: Taste `E`, am Handy der Knopf „Reden“.
+Zwölf Leute wohnen in Rheine. Keiner davon ist ein Zauberer.
 
 | Name | Wer | Wo |
 |---|---|---|
-| Krix | Kobold, Händler | Marktplatz |
+| Krix | Kobold, Händler | in seinem Laden |
 | Hanne | Marktfrau | Marktplatz |
 | Faelan | Elf, Spielmann | Marktplatz |
 | Funkel | Fee | Marktplatz |

@@ -1,6 +1,6 @@
 // Baukasten: Haeuser, Moebel, Baeume und Dinge. Alles aus einfachen Koerpern, im gemeinsamen Stoff.
 import * as THREE from 'three';
-import * as S from '../stoffe.js';
+import * as S from './stoffe.js';
 import { loch, LOCH, LOCHT } from './boden.js';
 export const L = { farbe: 0, holz: 1, ziegel: 2, sand: 3, rot: 4, blau: 5, pflaster: 6, fenster: 7, bretter: 8, metall: 9, gras: 10, erde: 11, fels: 12, rinde: 13, laub: 14, stroh: 15, bunt: 16, stoff: 17 };
 const F = new THREE.Color(), V = new THREE.Vector3(), M4 = new THREE.Matrix4();

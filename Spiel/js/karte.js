@@ -22,7 +22,7 @@ export const STEINE = [  // x, y, Name; g = wie weit seine Farbe reicht
   { ort: 'Nepomukbrücke', x: 68, y: 48, g: 2, farbe: '#4fd6ff' }, { ort: 'Emsmühle', x: 74, y: 31, g: 2, farbe: '#4fe0b0' }, { ort: 'Basilika', x: 82, y: 57, g: 4, farbe: '#ff86c0' },
   { ort: 'Kloster Bentlage', x: 45, y: 20, g: 3, farbe: '#c08cff' }, { ort: 'Saline', x: 9, y: 20, g: 3, farbe: '#8ff0ff' }, { ort: 'Zauberbaum', x: 9, y: 44, g: 3, farbe: '#6ff09a' }, { ort: 'Waldhügel', x: 14, y: 75, g: 5, farbe: '#fff08a' },
 ];
-const SALZ = [ // . glatt, x Felsen. Die Loesung prueft skripte/pruefe.mjs
+const SALZ = [ // . glatt, x Felsen. Nach dem Aendern nachspielen: Der Stein muss erreichbar bleiben.
   'xxxxxxxxxxxx.xxxx', '.......x.........', '..x...........x..', '.........x.......', 'x..........x.....', '.....x..........x', '.x...........x...', '........x........', '...x.........x...', 'xxxxxxx.xxxxxxxxx'];
 export function rheine() {
   const K = new Karte('rheine', 96, 102, { titel: 'Rheine' }), r = rnd(4711);

@@ -1,6 +1,6 @@
 // Gelaende aus Feldern: weiche Kanten, Klippen, Wasser. Alles wird aus der Karte berechnet.
 import * as THREE from 'three';
-import * as S from '../stoffe.js';
+import * as S from './stoffe.js';
 export const STUFE = 1.05;
 export const loch = { uLoch: { value: new THREE.Vector4(0, 0, 1, 0) }, uHeld: { value: new THREE.Vector3() } };   // Durchblick zum Spieler
 export const LOCH = 'uniform vec4 uLoch; uniform vec3 uHeld;';

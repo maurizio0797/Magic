@@ -1,5 +1,4 @@
 """Werkzeugkasten zum Bauen: Waende, Balken, Daecher, Fenster. x = rechts, y = hoch, z = vorne (Meter)."""
-import sys
 import numpy as np, math, random, json, struct
 from texturen import LAGEN
 pi=math.pi; sin=math.sin; cos=math.cos

@@ -2,118 +2,31 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Magic – Rheine</title>
-<meta name="claude:search" content="Magic ist ein Spiel im Browser. Vier Zauberer erkunden eine magische offene Welt. Die erste Stadt ist Rheine an der Ems, mit Marktplatz, Stadtkirche, Basilika, Falkenhof, Nepomukbrücke, Saline und Kloster Bentlage. Man weckt zehn Leuchtsteine. Man spricht mit zwölf Bewohnern: Elfen, Kobolde, Zwerge, ein Troll, eine Fee und Menschen. Läuft am PC und am Handy.">
+<title>Magic – Abenteuer in Rheine</title>
+<meta name="claude:search" content="Magic – Abenteuer in Rheine ist ein Abenteuerspiel im Stil alter Handheld-Spiele, mit Blick von oben und moderner Grafik. Die vier Zauberer Aldemar, Ignara, Moosbart und Frostan laufen durch die Stadt Rheine, reden mit den Bewohnern, lösen Rätsel und wecken zehn Leuchtsteine. Keine Kämpfe, keine Monster. Auf Knopfdruck sieht alles aus wie auf einem alten grünen Bildschirm. Läuft am PC und am Handy.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <script type="importmap">{"imports":{"three":"./bib/three.module.min.js","three/addons/":"./bib/addons/"}}</script>
-<style>
-@font-face{font-family:Gotisch;src:url(schrift/grenze-gotisch-latin-700-normal.woff2);font-weight:700}
-@font-face{font-family:Gotisch;src:url(schrift/grenze-gotisch-latin-500-normal.woff2);font-weight:500}
-@font-face{font-family:Alegreya;src:url(schrift/alegreya-sans-latin-400-normal.woff2);font-weight:400}
-@font-face{font-family:Alegreya;src:url(schrift/alegreya-sans-latin-700-normal.woff2);font-weight:700}
-:root{--glut:#a9b9ff;--tinte:#171430;--papier:#f7ead0;--gold:#e9bd6c;--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px);--o:env(safe-area-inset-top,0px);--u:env(safe-area-inset-bottom,0px);color-scheme:dark}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--tinte);color:var(--papier);font:400 17px/1.35 Alegreya,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
-#bild{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-button:focus-visible,canvas:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.hud{position:fixed;opacity:0;pointer-events:none;transition:opacity .8s}
-.spielt .hud{opacity:1;pointer-events:auto}
-#wahl{left:calc(18px + var(--l));bottom:calc(16px + var(--u));display:flex;gap:10px;align-items:flex-end}
-#wahl button{position:relative;width:60px;transition:width .25s}
-#wahl img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50% 50% 46% 46%;border:2px solid rgba(247,234,208,.45);filter:saturate(.75) brightness(.8);transition:.25s}
-#wahl b{display:block;text-align:center;font-size:13px;line-height:1.1;margin-top:4px;text-shadow:0 1px 4px #000,0 0 8px #000;opacity:.8}
-#wahl [aria-pressed=true]{width:78px}
-#wahl [aria-pressed=true] img{border-color:var(--f);filter:none;box-shadow:0 0 18px -2px var(--f)}
-#wahl [aria-pressed=true] b{opacity:1;font-size:15px}
-#oben{right:calc(16px + var(--r));top:calc(14px + var(--o));display:flex;flex-direction:column;align-items:center;gap:8px}
-#mini{width:148px;height:148px;border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 0 3px rgba(23,20,48,.75),0 6px 22px rgba(0,0,0,.5);cursor:pointer;display:block}
-#zaehler{text-shadow:0 1px 4px #000,0 0 8px #000;font-weight:700;display:flex;align-items:center;gap:7px;transition:transform .3s}
-#zaehler::before{content:"";width:11px;height:17px;background:var(--gold);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
-#zaehler.puls{transform:scale(1.3)}
-#ton{font-size:14px;text-shadow:0 1px 4px #000,0 0 8px #000;padding:6px 10px;opacity:.85}
-.text{position:fixed;left:50%;transform:translate(-50%,8px);text-align:center;opacity:0;transition:opacity .7s,transform .7s;pointer-events:none;width:min(92vw,720px)}
-.text.da{opacity:1;transform:translate(-50%,0)}
-#ort{top:calc(15vh + var(--o))}
-#ort b{display:block;font:700 clamp(36px,6.2vw,66px)/1 Gotisch,serif;text-shadow:0 2px 18px rgba(12,8,36,.9),0 0 3px rgba(12,8,36,.9);text-wrap:balance}
-#ort span{display:block;margin-top:8px;font-size:clamp(17px,2vw,21px);text-shadow:0 1px 6px #0c0824,0 0 10px #0c0824}
-#hinweis{bottom:calc(128px + var(--u))}
-#hinweis span{display:inline-block;background:rgba(23,20,48,.84);padding:9px 18px 10px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(233,189,108,.4)}
-#knoepfe{right:calc(18px + var(--r));bottom:calc(18px + var(--u));display:none;width:190px;height:176px}
-.touch #knoepfe{display:block}
-#knoepfe button{position:absolute;border-radius:50%;background:rgba(23,20,48,.62);border:2px solid rgba(247,234,208,.5);font-size:14px;font-weight:700;line-height:1.05;touch-action:none}
-#knoepfe button:active{background:rgba(247,234,208,.28)}
-#bz{right:0;bottom:0;width:104px;height:104px;border-color:var(--glut)!important;box-shadow:0 0 20px -4px var(--glut)}
-#bz span{display:block;padding:0 8px;hyphens:auto}
-#bs{right:112px;bottom:4px;width:70px;height:70px}
-#bl{right:52px;bottom:112px;width:62px;height:62px}
-#bl[aria-pressed=true]{background:rgba(233,189,108,.55)}
-#br{right:4px;bottom:112px;width:0;height:0;opacity:0;pointer-events:none;border-color:var(--gold)!important;background:rgba(233,189,108,.92)!important;color:#241a12;transition:opacity .2s}
-.kannreden #br{opacity:1;pointer-events:auto;width:76px;height:76px;right:-2px;bottom:114px}
-.kannreden #bl{right:86px;bottom:92px}
-.redet #knoepfe,.redet #tasten,.redet #hinweis,.redet #ort,.redet #wahl{opacity:0!important;pointer-events:none!important}
-#namen div{position:fixed;left:0;top:0;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s;line-height:1.05;text-shadow:0 1px 4px #0c0824,0 0 8px #0c0824;white-space:nowrap}
-#namen .da{opacity:1}
-#namen b{display:block;font:700 22px/1 Gotisch,serif}
-#namen span{display:block;font-size:14px;margin-top:2px}
-#namen .nah::after{content:"E  Reden";display:inline-block;margin-top:5px;background:var(--gold);color:#241a12;font-weight:700;font-size:14px;padding:4px 10px 5px;border-radius:4px;text-shadow:none;white-space:pre}
-.touch #namen .nah::after,.karte #namen{display:none}
-#rede{--f:var(--gold);position:fixed;z-index:3;left:50%;bottom:calc(20px + var(--u));transform:translateX(-50%);width:min(94vw,760px);min-height:150px;padding:18px 22px 16px 190px;background:rgba(23,20,48,.93);border-radius:6px;box-shadow:inset 0 0 0 1px rgba(233,189,108,.45),0 14px 44px rgba(8,5,24,.6);cursor:pointer;touch-action:manipulation}
-#rede img{position:absolute;left:14px;bottom:0;width:164px;height:188px;object-fit:cover;object-position:50% 100%;border-radius:6px 6px 0 0;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--f) 45%,transparent))}
-#rede h3{margin:0;font:700 32px/1 Gotisch,serif;color:var(--f)}
-#rede small{display:block;font-size:15px;margin:3px 0 8px;opacity:.85}
-#rede p{margin:0;font-size:20px;line-height:1.32;min-height:2.64em;text-wrap:pretty}
-#rede .fehlt{visibility:hidden}
-#rede button{display:block;margin:8px 0 0 auto;font-weight:700;color:var(--gold);padding:4px 2px}
-#kreis{position:fixed;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid rgba(247,234,208,.4);background:rgba(23,20,48,.25);opacity:0;transition:opacity .15s;pointer-events:none}
-#kreis.da{opacity:1}
-#punkt{position:absolute;left:36px;top:36px;width:44px;height:44px;border-radius:50%;background:rgba(247,234,208,.75)}
-#tasten{right:calc(18px + var(--r));bottom:calc(16px + var(--u));font-size:14px;text-align:right;text-shadow:0 1px 4px #000,0 0 8px #000;line-height:1.5}
-#tasten b{color:var(--gold)}
-.touch #tasten{display:none}
-#karte{position:fixed;inset:0;background:rgba(14,11,34,.8);display:grid;place-items:center;z-index:5}
-#blatt{position:relative;width:min(92vw,86vh);aspect-ratio:1}
-#gross{width:100%;height:100%;display:block;border:3px solid var(--gold);box-shadow:0 0 0 6px var(--tinte),0 12px 50px #000}
-#orte span{position:absolute;transform:translate(-50%,12px);font:500 clamp(11px,2.1vmin,20px)/1 Gotisch,serif;white-space:nowrap;text-shadow:0 0 4px #0c0824,0 0 4px #0c0824,0 1px 6px #0c0824;pointer-events:none}
-#orte .l{transform:translate(calc(-100% - 12px),-50%)}#orte .r{transform:translate(12px,-50%)}#orte .o{transform:translate(-50%,-190%)}#orte .lo{transform:translate(calc(-100% + 4px),-170%)}#orte .ro{transform:translate(-4px,-170%)}
-#orte .wach{color:#ffe3a0}
-#zu{position:absolute;right:10px;top:10px;background:var(--tinte);padding:8px 16px;border-radius:4px}
-#start{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:14px;padding:calc(28px + var(--o)) calc(6vw + var(--r)) calc(7vh + var(--u)) calc(6vw + var(--l));background:var(--tinte);transition:background 1.6s,opacity .8s}
-#start.bereit{background:linear-gradient(to top,rgba(18,14,42,.88),rgba(18,14,42,.15) 62%,transparent)}
-#start.weg{opacity:0;pointer-events:none}
-#start h1{font:700 clamp(92px,19vw,220px)/.74 Gotisch,serif;margin:0;color:var(--papier);text-shadow:0 4px 50px rgba(140,110,255,.55)}
-#start h2{font:500 clamp(30px,5vw,52px)/1 Gotisch,serif;margin:0;color:var(--gold)}
-#start p{margin:0;max-width:34em;font-size:clamp(17px,2vw,20px)}
-#start .reihe{display:flex;gap:22px;align-items:center;min-height:54px;margin-top:6px}
-#start .reihe button:first-child{background:var(--gold);color:#241a12;font-weight:700;font-size:21px;padding:12px 30px 13px;border-radius:4px;box-shadow:0 6px 30px -6px rgba(233,189,108,.8)}
-#start .reihe button:first-child:hover{background:#f6d28b}
-#neu{text-decoration:underline;text-underline-offset:4px;padding:10px 0}
-#start:not(.bereit) .reihe{display:none}
-#balken{width:min(320px,70vw);height:4px;background:rgba(247,234,208,.18);margin-top:20px}
-#balken i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
-.bereit #balken,.fehler #balken{display:none}
-@media (max-width:760px),(max-height:480px){#mini{width:104px;height:104px}#oben{gap:4px}#wahl{gap:7px}#wahl button{width:44px}#wahl [aria-pressed=true]{width:56px}#wahl b{font-size:11px}#wahl [aria-pressed=true] b{font-size:12px}.touch #wahl{left:calc(12px + var(--l));top:calc(12px + var(--o));bottom:auto;align-items:flex-start}#hinweis{bottom:calc(212px + var(--u))}#ort{top:calc(148px + var(--o))}}
-@media (max-height:480px){#hinweis{bottom:calc(14px + var(--u));width:46vw}#ort{top:calc(74px + var(--o));width:56vw}#start h1{font-size:92px}#start{gap:9px}#rede{min-height:104px;padding:9px 16px 6px 128px;bottom:calc(6px + var(--u))}#rede img{left:8px;width:108px;height:124px}#rede h3{font-size:25px;display:inline}#rede small{display:inline;margin-left:8px}#rede p{font-size:17.5px;margin-top:4px}#rede button{margin-top:0}}
-@media (max-width:600px){#rede{padding:14px 16px 12px 122px;min-height:140px}#rede img{left:4px;width:114px;height:142px}#rede h3{font-size:27px}#rede p{font-size:17.5px;min-height:3.96em}}
-
-.standbild *{transition:none!important}
-@media (prefers-reduced-motion:reduce){.text,.hud,#start{transition-duration:.01s}}
-</style>
+<link rel="stylesheet" href="spiel.css">
 </head>
 <body>
-<canvas id="bild" tabindex="0" aria-label="Spielwelt"></canvas>
-<div class="hud" id="wahl"></div>
-<div class="hud" id="oben"><canvas id="mini" width="260" height="260" role="button" aria-label="Karte öffnen"></canvas><div id="zaehler" title="Wache Leuchtsteine"><span id="zahl"></span></div><button type="button" id="ton" aria-pressed="false">Ton an</button></div>
-<div class="hud" id="tasten"><b>W A S D</b> bewegen, <b>Shift</b> schneller<br><b>Maus ziehen</b> umsehen, <b>Klick</b> zaubern<br><b>E</b> reden, <b>Leertaste</b> springen<br><b>1–4</b> Figur, <b>M</b> Karte</div>
-<div class="hud" id="knoepfe"><button type="button" id="bz"><span></span></button><button type="button" id="br">Reden</button><button type="button" id="bs">Sprung</button><button type="button" id="bl" aria-pressed="false">Schnell</button></div>
-<div id="namen" aria-hidden="true"></div>
-<div id="rede" role="dialog" aria-label="Gespräch" hidden><img alt=""><h3></h3><small></small><p><span class="da"></span><span class="fehlt"></span></p><button type="button">Weiter</button></div>
-<div id="kreis"><div id="punkt"></div></div>
-<div class="text" id="ort" role="status"><b></b><span></span></div>
-<div class="text" id="hinweis" role="status"><span></span></div>
-<div id="karte" hidden><div id="blatt"><canvas id="gross" width="1100" height="1100"></canvas><div id="orte"></div><button type="button" id="zu">Schließen</button></div></div>
-<div id="start"><h1>Magic</h1><h2>Rheine</h2><p>Vier Zauberer, eine Stadt an der Ems und zehn schlafende Leuchtsteine. Weck sie auf. Und sprich mit den Leuten: Elfen, Kobolde, Zwerge und ein Troll wohnen auch hier.</p><div id="balken"><i></i></div><div class="reihe"><button type="button" disabled>Los geht’s</button><button type="button" id="neu" hidden>Neu anfangen</button></div></div>
+<div id="geraet">
+  <div id="rahmen"><div id="schirm">
+    <canvas id="bild" tabindex="0" aria-label="Spielwelt"></canvas>
+    <div id="steine" aria-label="Geweckte Leuchtsteine"></div>
+    <div id="splitter" hidden><i></i><b>0</b></div>
+    <div id="ort" role="status"></div>
+    <div id="meldung" role="status"><b></b><span></span></div>
+    <div id="tasten"><b>Pfeile</b> laufen <b>Shift</b> rennen <b>E</b> reden, zaubern <b>1–4</b> Zauberer <b>M</b> Menü <b>R</b> alter Bildschirm</div>
+    <div id="rede" hidden><img alt=""><h3></h3><p><span class="da"></span><span class="fehlt"></span></p><i></i><div id="antworten" hidden></div></div>
+    <div id="menue" hidden><nav></nav><div id="seite"></div></div>
+    <div id="ende" hidden></div>
+    <div id="start"><div id="logo"><h1>Magic</h1><h2>Abenteuer in Rheine</h2></div><div id="balken"><i></i></div><div id="los" hidden><button type="button" id="weiter" hidden>Weiterspielen</button><button type="button" id="neu">Neues Spiel</button></div><p id="fehler" hidden>Das Laden hat nicht geklappt. Lade die Seite neu.</p></div>
+  </div><p id="marke">Magic <span>✦</span> Rheine</p></div>
+  <div id="gruppe" aria-label="Wer geht vorne?"></div>
+  <div id="kreuz" aria-label="Steuerkreuz"><i class="hoch"></i><i class="rechts"></i><i class="runter"></i><i class="links"></i><i class="mitte"></i></div>
+  <div id="ab"><button type="button" id="kb" aria-label="B: rennen, zurück">B</button><button type="button" id="ka" aria-label="A: reden, zaubern">A</button></div>
+  <div id="pillen"><button type="button" id="kr">Retro</button><button type="button" id="km">Menü</button></div>
+</div>
 <script type="module" src="js/spiel.js"></script>
 </body>
 </html>

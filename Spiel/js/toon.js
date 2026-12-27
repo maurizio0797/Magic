@@ -3,7 +3,6 @@ import * as THREE from 'three';
 const C = THREE.ShaderChunk;
 C.lights_physical_pars_fragment = C.lights_physical_pars_fragment.replace('vec3 irradiance = dotNL * directLight.color;', 'vec3 irradiance = ( smoothstep( .02, .15, dotNL ) * .74 + smoothstep( .48, .62, dotNL ) * .26 ) * directLight.color;');
 const dick = { value: 1 };
-export const linienStaerke = dick;
 const ausbeulen = 'transformed += normalize( objectNormal ) * min( length( ( modelViewMatrix * vec4( transformed, 1. ) ).xyz ), 16. ) * DICK * uDick / length( modelMatrix[ 0 ].xyz );';
 export function linie(farbe = '#2b1b3d', mal = 1) {
   const m = new THREE.MeshBasicMaterial({ color: farbe, side: THREE.BackSide, fog: false });

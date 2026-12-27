@@ -1,8 +1,8 @@
 // Kamera, Licht und Nachbearbeitung: Miniatur-Look, Farbwelle, Blende und der alte gruene Bildschirm.
 import * as THREE from 'three';
-import * as S from '../stoffe.js';
+import * as S from './stoffe.js';
 import { loch } from './boden.js';
-import { punktHoehe } from '../welt.js';
+import { punktHoehe } from './stoffe.js';
 export class Bild {
   constructor(canvas, pc, fest) {
     const r = this.r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: fest }); this.pc = pc; r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.02; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;

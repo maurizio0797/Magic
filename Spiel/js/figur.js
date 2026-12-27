@@ -1,9 +1,8 @@
 // Figuren, die von Feld zu Feld gehen: die vier Zauberer und die Bewohner.
 import * as THREE from 'three';
-import * as S from '../stoffe.js';
-import { glbLader } from '../welt.js';
-import { FIGUREN } from '../figuren_liste.js';
-import { BEWOHNER } from '../bewohner_liste.js';
+import * as S from './stoffe.js';
+import { glbLader } from './stoffe.js';
+import { FIGUREN, BEWOHNER } from './figuren_liste.js';
 import { umriss, FEIN } from './toon.js';
 const V = new THREE.Vector3(), PI2 = Math.PI * 2, wi = d => { d %= PI2; return d > Math.PI ? d - PI2 : d < -Math.PI ? d + PI2 : d; };
 export const DREH = { runter: 0, rechts: Math.PI / 2, hoch: Math.PI, links: -Math.PI / 2 };
